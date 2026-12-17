@@ -2,8 +2,8 @@ name: Automated Erg Chegaga SEO Auto-Blog
 
 on:
   schedule:
-    # Runs EVERY DAY at 09:00 UTC (10:00 Moroccan time)
-    - cron: '0 9 * * *'
+    # Checks at varied hours during the day; autoblog.py picks a random slot and limits to 1 post/day
+    - cron: '17 8,11,14,17,20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           python scripts/autoblog.py
 

@@ -289,7 +289,28 @@ def update_blog_schema(blog_html, title, snippet, image, iso_date):
     return blog_html.replace("</head>", graph_block + "\n</head>", 1)
 
 
+def already_published_today(iso_date):
+    if not os.path.exists(USED_TOPICS_FILE):
+        return False
+    with open(USED_TOPICS_FILE, "r", encoding="utf-8") as f:
+        return f"[{iso_date}]" in f.read()
+
+
 def main():
+    now_utc = datetime.now(timezone.utc)
+    today_iso = now_utc.strftime("%Y-%m-%d")
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch")
+
+    # Enforce strict 1 post/day and randomize posting hour on scheduled runs
+    if event_name == "schedule":
+        if already_published_today(today_iso):
+            print(f"Article already published today ({today_iso}). Skipping.")
+            exit(0)
+        # Before the last daily slot (20:xx UTC), publish with ~35% probability for natural random timing
+        if now_utc.hour < 20 and random.random() > 0.35:
+            print(f"Random daily timing: deferring to a later hour today ({now_utc.hour:02d}:xx UTC).")
+            exit(0)
+
     if not os.path.exists(TOPICS_FILE):
         print("topics.txt not found.")
         exit(1)

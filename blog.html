@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Stories — Erg Chegaga Desert Adventures</title>
+  <meta name="description" content="Discover inspiring desert guides, cultural stories, packing tips, and travel insights for your Sahara expedition to Erg Chegaga, Morocco.">
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="blog">
+  <meta property="og:title" content="Blog & Stories — Erg Chegaga Desert Adventures">
+  <meta property="og:description" content="Discover inspiring desert guides, cultural stories, packing tips, and travel insights for your Sahara expedition to Erg Chegaga, Morocco.">
+  <meta property="og:image" content="images/blog-sunrise.jpg">
+  <meta property="og:site_name" content="Erg Chegaga Desert Tours">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog & Stories — Erg Chegaga Desert Adventures">
+  <meta name="twitter:description" content="Discover inspiring desert guides, cultural stories, packing tips, and travel insights for your Sahara expedition to Erg Chegaga, Morocco.">
+  <meta name="twitter:image" content="images/blog-sunrise.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo-gold.png">
+
+  <!-- Performance & Resource Preconnects -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Structured Data / JSON-LD for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Erg Chegaga Desert Stories & Guides",
+    "description": "Travel guides, packing tips, and cultural stories about Erg Chegaga and the Moroccan Sahara.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Erg Chegaga Desert Tours",
+      "logo": "images/logo-gold.png"
+    }
+  }
+  </script>
+</head>
+<body class="blog-page">
+
+  <!-- ==========================================
+       PRELOADER
+       ========================================== -->
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-icon">
+        <svg viewBox="0 0 100 60" class="preloader-dune">
+          <path d="M0 60 Q25 20 50 40 Q75 60 100 30 L100 60 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="preloader-text">Erg Chegaga Blog</span>
+      <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HEADER / NAVIGATION
+       ========================================== -->
+  <header id="main-header" class="nav-scrolled">
+    <div class="header-container">
+      <a href="index.html" class="header-logo" aria-label="Erg Chegaga Home">
+        <img src="images/logo-gold.png" alt="Erg Chegaga Logo">
+      </a>
+
+      <nav class="desktop-nav" id="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tours.html" class="nav-link">Tours</a>
+        <a href="activities.html" class="nav-link">Activities</a>
+        <a href="camp.html" class="nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="nav-link">Trekking</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/212699374176?text=Hello!%20I%20have%20a%20question%20about%20your%20desert%20tours." target="_blank" class="btn-primary header-cta">
+          <i class="fab fa-whatsapp"></i> Book Now
+        </a>
+        <button id="mobile-menu-open-btn" class="mobile-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">Menu</span>
+        <button id="mobile-menu-close-btn" class="mobile-drawer-close" aria-label="Close menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="tours.html" class="mobile-nav-link">Tours</a>
+        <a href="activities.html" class="mobile-nav-link">Activities</a>
+        <a href="camp.html" class="mobile-nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="mobile-nav-link">Trekking</a>
+        <a href="blog.html" class="mobile-nav-link active">Blog</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="mobile-drawer-socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="mobile-drawer-copyright">&copy; 2026 Erg Chegaga. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BLOG HERO BANNER
+       ========================================== -->
+  <section class="blog-hero">
+    <div class="blog-hero-overlay"></div>
+    <div class="container">
+      <div class="blog-hero-content reveal">
+        <span class="hero-badge">✦ Saharan Chronicles ✦</span>
+        <h1 class="blog-hero-title">Stories from the <span class="text-gradient">Great Dunes</span></h1>
+        <p class="blog-hero-desc">Expert travel guides, ancient Berber culture, photography tips, and authentic insights into the timeless beauty of Erg Chegaga.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FEATURED ARTICLE SPOTLIGHT
+       ========================================== -->
+  <section class="featured-post-section">
+    <div class="container">
+      <div class="featured-post-card reveal">
+        <div class="featured-post-image">
+          <img src="images/blog-sunrise.jpg" alt="Sunrise over Erg Chegaga">
+          <span class="featured-badge"><i class="fas fa-star"></i> Featured Story</span>
+        </div>
+        <div class="featured-post-content">
+          <div class="blog-meta">
+            <span class="category-pill">Travel Guide</span>
+            <span><i class="fas fa-calendar-alt"></i> August 5, 2026</span>
+            <span><i class="fas fa-clock"></i> 6 min read</span>
+          </div>
+          <h2 class="featured-title">The Complete Guide to Erg Chegaga: When to Go, How to Get There & What to Expect</h2>
+          <p class="featured-excerpt">From conquering 300-meter golden dunes in an open-top 4x4 to sleeping beneath millions of sparkling desert stars, here is everything you need to know before venturing into Morocco's wildest Sahara expanse.</p>
+          <div class="featured-footer">
+            <div class="author-chip">
+              <div class="author-avatar"><i class="fas fa-user-astronaut"></i></div>
+              <div>
+                <strong>Hassan Al-Sahraoui</strong>
+                <small>Lead Desert Guide</small>
+              </div>
+            </div>
+            <button class="btn-primary open-article-btn" data-article="1">
+              Read Full Story <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       BLOG MAIN CONTENT + SIDEBAR
+       ========================================== -->
+  <section class="section section-dark blog-main-section">
+    <div class="container">
+      <!-- Filter Tags -->
+      <div class="blog-filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All Articles</button>
+        <button class="filter-btn" data-filter="guide">Travel Guides</button>
+        <button class="filter-btn" data-filter="culture">Berber Culture</button>
+        <button class="filter-btn" data-filter="tips">Packing & Tips</button>
+        <button class="filter-btn" data-filter="adventure">Adventure</button>
+      </div>
+
+      <div class="blog-layout-grid">
+        <!-- Articles Feed -->
+        <div class="blog-posts-feed">
+          <div class="blog-grid-full">
+
+            <!-- Article 1 -->
+            <article class="blog-card reveal" data-category="guide">
+              <div class="blog-image">
+                <img src="images/blog-sunrise.jpg" alt="Sunrise in the desert" loading="lazy">
+                <div class="blog-category">Travel Guide</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Aug 5, 2026</span>
+                  <span><i class="fas fa-clock"></i> 5 min read</span>
+                </div>
+                <h3 class="blog-title">The Best Time to Visit Erg Chegaga: A Seasonal Guide</h3>
+                <p class="blog-excerpt">Discover when the desert is at its most magical — from crisp winter nights for stargazing to golden autumn sunsets.</p>
+                <button class="blog-read-more open-article-btn" data-article="1">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card reveal" data-category="culture">
+              <div class="blog-image">
+                <img src="images/blog-tea.jpg" alt="Berber Tea Ceremony" loading="lazy">
+                <div class="blog-category">Culture</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Jul 22, 2026</span>
+                  <span><i class="fas fa-clock"></i> 4 min read</span>
+                </div>
+                <h3 class="blog-title">The Art of Berber Hospitality: Tea, Music & Traditions</h3>
+                <p class="blog-excerpt">Learn about the centuries-old traditions of Saharan nomads — from three glasses of mint tea to rhythmic drum circles.</p>
+                <button class="blog-read-more open-article-btn" data-article="2">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="blog-card reveal" data-category="tips">
+              <div class="blog-image">
+                <img src="images/blog-packing.jpg" alt="Desert Packing Essentials" loading="lazy">
+                <div class="blog-category">Packing & Tips</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Jul 10, 2026</span>
+                  <span><i class="fas fa-clock"></i> 4 min read</span>
+                </div>
+                <h3 class="blog-title">What to Pack for Your Sahara Desert Adventure</h3>
+                <p class="blog-excerpt">The ultimate packing checklist: from loose breathable linen and scarves to essential camera dust protection.</p>
+                <button class="blog-read-more open-article-btn" data-article="3">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="blog-card reveal" data-category="adventure">
+              <div class="blog-image">
+                <img src="images/hero-milkyway.jpg" alt="Stargazing in Chegaga" loading="lazy">
+                <div class="blog-category">Adventure</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Jun 28, 2026</span>
+                  <span><i class="fas fa-clock"></i> 6 min read</span>
+                </div>
+                <h3 class="blog-title">Stargazing at Erg Chegaga: Why It's One of Earth's Darkest Skies</h3>
+                <p class="blog-excerpt">Zero light pollution, crystal-clear atmosphere, and breathtaking views of the Milky Way arching across sand dunes.</p>
+                <button class="blog-read-more open-article-btn" data-article="4">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="blog-card reveal" data-category="guide">
+              <div class="blog-image">
+                <img src="images/gallery-dunes.jpg" alt="Erg Chegaga vs Erg Chebbi" loading="lazy">
+                <div class="blog-category">Travel Guide</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Jun 15, 2026</span>
+                  <span><i class="fas fa-clock"></i> 5 min read</span>
+                </div>
+                <h3 class="blog-title">Erg Chebbi vs Erg Chegaga: Which Moroccan Desert is Best?</h3>
+                <p class="blog-excerpt">Comparing Morocco's two famous dunes: Why adventurous travelers choose the remote, wild dunes of Chegaga.</p>
+                <button class="blog-read-more open-article-btn" data-article="5">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="blog-card reveal" data-category="adventure">
+              <div class="blog-image">
+                <img src="images/activity-camel.jpg" alt="Camel Trekking Tips" loading="lazy">
+                <div class="blog-category">Adventure</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> May 30, 2026</span>
+                  <span><i class="fas fa-clock"></i> 4 min read</span>
+                </div>
+                <h3 class="blog-title">How to Ride a Camel Like a Pro: Nomad Tips for Trekking</h3>
+                <p class="blog-excerpt">Everything you need to know for a comfortable, enjoyable ride across majestic Saharan dunes.</p>
+                <button class="blog-read-more open-article-btn" data-article="6">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 7 -->
+            <article class="blog-card reveal" data-category="culture">
+              <div class="blog-image">
+                <img src="images/kasbah-om-hanch.jpg" alt="Kasbah Om Hanch in Foum Zguid" loading="lazy">
+                <div class="blog-category">Heritage & Culture</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Aug 12, 2026</span>
+                  <span><i class="fas fa-clock"></i> 5 min read</span>
+                </div>
+                <h3 class="blog-title">Kasbah Om Hanch in Foum Zguid: Hidden Heritage of Southern Morocco</h3>
+                <p class="blog-excerpt">Explore the ancient earthen architecture, historic walls, and rich nomadic traditions before embarking on your 4x4 Erg Chegaga desert adventure.</p>
+                <button class="blog-read-more open-article-btn" data-article="7">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+            <!-- Article 8: Sahara Yoga -->
+            <article class="blog-card reveal" data-category="adventure">
+              <div class="blog-image">
+                <img src="images/activity-yoga.jpg" alt="Yoga in the Sahara Desert at Erg Chegaga" loading="lazy">
+                <div class="blog-category">Wellness & Retreat</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="fas fa-calendar-alt"></i> Aug 13, 2026</span>
+                  <span><i class="fas fa-clock"></i> 4 min read</span>
+                </div>
+                <h3 class="blog-title">Yoga in the Sahara Desert: A Unique Experience at Erg Chegaga</h3>
+                <p class="blog-excerpt">Reconnect with yourself through meditation, breathwork, and sunrise/sunset yoga on the golden crests of 300-meter sand dunes.</p>
+                <button class="blog-read-more open-article-btn" data-article="8">Read More <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+          <!-- Search Widget -->
+          <div class="sidebar-widget reveal">
+            <h4 class="widget-title">Search Articles</h4>
+            <div class="search-box">
+              <input type="text" id="blog-search-input" placeholder="Search desert stories...">
+              <button aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <!-- Nomad Proverb Card -->
+          <div class="sidebar-widget proverb-widget reveal">
+            <div class="proverb-icon"><i class="fas fa-quote-left"></i></div>
+            <p class="proverb-text">"In the desert, silence is not empty; it is full of answers."</p>
+            <span class="proverb-author">— Ancient Berber Wisdom</span>
+          </div>
+
+          <!-- Popular Posts -->
+          <div class="sidebar-widget reveal">
+            <h4 class="widget-title">Popular Reads</h4>
+            <div class="popular-posts-list">
+              <div class="popular-post-item open-article-btn" data-article="1">
+                <img src="images/blog-sunrise.jpg" alt="Sunrise">
+                <div>
+                  <h5>Best Time to Visit Erg Chegaga</h5>
+                  <small><i class="fas fa-clock"></i> 5 min</small>
+                </div>
+              </div>
+              <div class="popular-post-item open-article-btn" data-article="4">
+                <img src="images/hero-milkyway.jpg" alt="Stars">
+                <div>
+                  <h5>Stargazing in the Sahara</h5>
+                  <small><i class="fas fa-clock"></i> 6 min</small>
+                </div>
+              </div>
+              <div class="popular-post-item open-article-btn" data-article="2">
+                <img src="images/blog-tea.jpg" alt="Berber Tea">
+                <div>
+                  <h5>The Art of Berber Tea</h5>
+                  <small><i class="fas fa-clock"></i> 4 min</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Direct CTA Banner -->
+          <div class="sidebar-widget cta-widget reveal">
+            <span class="cta-widget-tag">Ready for Adventure?</span>
+            <h4>Experience Erg Chegaga Yourself</h4>
+            <p>Book your luxury camp night, camel trek, or 4x4 expedition directly with local Berber hosts.</p>
+            <a href="https://wa.me/212699374176?text=Hello!%20I'm%20planning%20a%20desert%20trip%20and%20read%20your%20blog." target="_blank" class="btn-primary btn-block">
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ARTICLE READING MODAL
+       ========================================== -->
+  <div id="article-modal" class="article-modal">
+    <div class="article-modal-backdrop"></div>
+    <div class="article-modal-container">
+      <button class="article-modal-close" id="article-modal-close" aria-label="Close article">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="article-modal-body" id="article-modal-content">
+        <!-- Loaded dynamically via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CROSS LINKING SECTION -->
+  <section class="section-padding" style="background: rgba(26, 20, 16, 0.95); border-top: 1px solid rgba(224, 134, 38, 0.2); text-align: center;">
+    <div class="container">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; color: #F4C465; margin-bottom: 15px;">Ready to Experience Erg Chegaga?</h2>
+      <p style="color: #D4C9BC; max-width: 650px; margin: 0 auto 30px;">Book your tour, luxury camp stay, or outdoor activity directly with our local team:</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="tours.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-compass"></i> Desert Tours
+        </a>
+        <a href="activities.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-bolt"></i> Activities
+        </a>
+        <a href="camp.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-campground"></i> Luxury Camp
+        </a>
+        <a href="trekking.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-hiking"></i> 9-Day Nomad Trek
+        </a>
+        <a href="contact.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-envelope"></i> Contact & FAQ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="images/logo-gold.png" alt="Erg Chegaga Logo" class="footer-logo">
+          <p>Authentic Saharan desert tour operator offering luxury camp stays, 4x4 expeditions, camel trekking, and nomad adventures in Erg Chegaga, Morocco.</p>
+          <div class="footer-socials">
+            <a href="https://www.tiktok.com/@ergchegaga" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i> TikTok</a>
+            <a href="https://www.instagram.com/ergchegaga___morocco_tour?igsh=MTc3NmN4cWYycHNwdQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://wa.me/212699374176" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-heading">QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="tours.html">Desert Tours</a></li>
+            <li><a href="camp.html">Our Camp</a></li>
+            <li><a href="blog.html">Desert Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">FAQ's</a></li>
+          </ul>
+        </div>
+
+        <!-- Activities -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">ACTIVITIES</h4>
+          <ul class="footer-links">
+            <li><a href="trekking.html">Camel Trekking</a></li>
+            <li><a href="activities.html">Quad Biking</a></li>
+            <li><a href="activities.html">Sandboarding</a></li>
+            <li><a href="activities.html">4×4 Safari</a></li>
+            <li><a href="activities.html">Stargazing</a></li>
+            <li><a href="activities.html">Berber Music</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">CONTACT INFO</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> <span>M'hamid El Ghizlane, Zagora, Morocco</span></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+212699374176">+212 699 374 176</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ergchegagadesert19@gmail.com" target="_blank">ergchegagadesert19@gmail.com</a></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/212699374176" target="_blank">WhatsApp: +212 699 374 176</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Erg Chegaga. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="contact.html#faq">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/212699374176?text=Hello!%20I%20want%20to%20book%20a%20desert%20tour%20with%20Erg%20Chegaga." target="_blank" class="whatsapp-float visible" id="whatsapp-float" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">Chat with us!</span>
+  </a>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

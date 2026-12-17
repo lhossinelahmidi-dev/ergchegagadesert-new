@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saharan Activities & Adventures — Erg Chegaga Desert Tours</title>
+  <meta name="description" content="Thrill-seeking and relaxing desert activities in Erg Chegaga, Morocco: Quad biking, sandboarding on 300m high dunes, 4x4 dune bashing, camel trekking, stargazing, and yoga.">
+  <meta name="keywords" content="Erg Chegaga quad biking, sandboarding Morocco, 4x4 desert safari, stargazing Erg Chegaga, Sahara yoga, Berber music campfire">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Saharan Activities & Adventures — Erg Chegaga">
+  <meta property="og:description" content="Experience high-energy Quad biking, Sandboarding, 4x4 dune rides, and peaceful stargazing under Saharan skies. Book directly on WhatsApp.">
+  <meta property="og:image" content="images/activity-quad.jpg">
+  <meta property="og:site_name" content="Erg Chegaga Desert Tours">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo-gold.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding: 160px 0 90px;
+      background: linear-gradient(180deg, rgba(15, 12, 10, 0.75) 0%, rgba(26, 20, 16, 0.95) 100%), url('images/activity-quad.jpg') center/cover no-repeat;
+      text-align: center;
+      color: #fff;
+    }
+    .page-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #F4C465;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .page-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #E2D9CC;
+    }
+    .badge-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(224, 134, 38, 0.2);
+      border: 1px solid #E08626;
+      color: #F4C465;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .activities-grid-page {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .act-card-full {
+      background: rgba(35, 27, 22, 0.85);
+      border: 1px solid rgba(224, 134, 38, 0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .act-card-full:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(224, 134, 38, 0.2);
+      border-color: #E08626;
+    }
+    .act-card-img {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+    .act-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .act-card-full:hover .act-card-img img {
+      transform: scale(1.08);
+    }
+    .act-card-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .act-card-content h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      color: #F4C465;
+      margin-bottom: 10px;
+    }
+    .act-card-content p {
+      color: #D4C9BC;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .btn-wa-act {
+      margin-top: auto;
+      background: #25D366;
+      color: #fff;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.3s ease;
+    }
+    .btn-wa-act:hover {
+      background: #1eb857;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-text">Erg Chegaga</span>
+      <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+    </div>
+  </div>
+
+  <header id="main-header" class="nav-dark">
+    <div class="header-container">
+      <a href="index.html" class="header-logo" aria-label="Erg Chegaga Home">
+        <img src="images/logo-gold.png" alt="Erg Chegaga Logo">
+      </a>
+      <nav class="desktop-nav" id="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tours.html" class="nav-link">Tours</a>
+        <a href="activities.html" class="nav-link active">Activities</a>
+        <a href="camp.html" class="nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="nav-link">Trekking</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://wa.me/212699374176?text=Hello!%20I%20want%20to%20book%20a%20desert%20activity." target="_blank" class="btn-primary header-cta">
+          <i class="fab fa-whatsapp"></i> Book Now
+        </a>
+        <button id="mobile-menu-open-btn" class="mobile-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">Menu</span>
+        <button id="mobile-menu-close-btn" class="mobile-drawer-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="tours.html" class="mobile-nav-link">Tours</a>
+        <a href="activities.html" class="mobile-nav-link active">Activities</a>
+        <a href="camp.html" class="mobile-nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="mobile-nav-link">Trekking</a>
+        <a href="blog.html" class="mobile-nav-link">Blog</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge-tag"><i class="fas fa-bolt"></i> Saharan Thrills & Culture</span>
+      <h1>Desert Activities & Adventures</h1>
+      <p>From high-speed Quad riding across golden sand dunes to tranquil stargazing around a Berber campfire, discover our top Saharan experiences.</p>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES GRID -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="activities-grid-page">
+
+        <!-- ACTIVITY 1 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/activity-quad.jpg" alt="Quad Biking & Buggy Dune Rides">
+          </div>
+          <div class="act-card-content">
+            <h3>Quad Biking & Buggy Dune Rides</h3>
+            <p>Conquer Erg Chegaga's 300m high dunes with top-tier 450cc Yamaha quads or buggy vehicles. Full safety equipment and expert local guide included.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20want%20to%20book%20Quad%20Biking%20in%20Erg%20Chegaga." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Book Quad Session
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVITY 2 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/sandboarding-dunes.jpg" alt="Sandboarding on Massive Dunes">
+          </div>
+          <div class="act-card-content">
+            <h3>Sandboarding on Massive Dunes</h3>
+            <p>Glide down the steepest ocean of sand dunes in North Africa. We provide professional sandboards and wax for beginners and pros alike.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20am%20interested%20in%20Sandboarding%20in%20Erg%20Chegaga." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Reserve Sandboard
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVITY 3 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/activity-4x4.jpg" alt="4x4 Off-Road Dune Bashing">
+          </div>
+          <div class="act-card-content">
+            <h3>4x4 Off-Road Dune Bashing</h3>
+            <p>Experience extreme off-road driving through dry salt lakes (Lake Iriqui), rocky hammadas, and towering dunes with expert Saharan drivers.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20want%20to%20book%20a%204x4%20Off-Road%20Dune%20Bashing%20tour." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Book 4x4 Dune Ride
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVITY 4 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/activity-camel.jpg" alt="Sunset & Sunrise Camel Caravan">
+          </div>
+          <div class="act-card-content">
+            <h3>Sunset & Sunrise Camel Caravans</h3>
+            <p>Slow down to the rhythm of the desert. Ride peaceful camels into the sunset while your nomad guide shares ancestral Saharan legends.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20want%20to%20book%20a%20Sunset%20Camel%20Caravan." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Book Camel Trek
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVITY 5 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/stargazing-night.jpg" alt="Saharan Astronomy & Stargazing">
+          </div>
+          <div class="act-card-content">
+            <h3>Saharan Astronomy & Stargazing</h3>
+            <p>With zero light pollution, Erg Chegaga boasts one of the clearest night skies on Earth. Marvel at the Milky Way, shooting stars, and constellations.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20am%20interested%20in%20Stargazing%20in%20Erg%20Chegaga." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Inquire Stargazing
+            </a>
+          </div>
+        </div>
+
+        <!-- ACTIVITY 6 -->
+        <div class="act-card-full">
+          <div class="act-card-img">
+            <img src="images/camp-luxury.jpg" alt="Sahara Yoga & Sunrise Meditation">
+          </div>
+          <div class="act-card-content">
+            <h3>Sahara Yoga & Mindful Meditation</h3>
+            <p>Rejuvenate your soul with silent sunrise yoga sessions on top of untouched sand dunes. Perfect for wellness retreats and individual seekers.</p>
+            <a href="https://wa.me/212699374176?text=Hi!%20I%20am%20interested%20in%20Sahara%20Yoga%20%26%20Meditation." target="_blank" class="btn-wa-act">
+              <i class="fab fa-whatsapp"></i> Book Yoga Experience
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS LINKING SECTION -->
+  <section class="section-padding" style="background: rgba(26, 20, 16, 0.95); border-top: 1px solid rgba(224, 134, 38, 0.2); text-align: center;">
+    <div class="container">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; color: #F4C465; margin-bottom: 15px;">Explore All Desert Offerings</h2>
+      <p style="color: #D4C9BC; max-width: 650px; margin: 0 auto 30px;">Combine your activities with our full tour itineraries, luxury camp stays, and nomad treks:</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="tours.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-compass"></i> Desert Tours
+        </a>
+        <a href="camp.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-campground"></i> Luxury Camp
+        </a>
+        <a href="trekking.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-hiking"></i> 9-Day Nomad Trek
+        </a>
+        <a href="blog.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-newspaper"></i> Desert Blog
+        </a>
+        <a href="contact.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-envelope"></i> Contact & FAQ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <img src="images/logo-gold.png" alt="Erg Chegaga Logo" class="footer-logo">
+          <p class="footer-about">Experience the untouched beauty of Morocco's largest sand sea. Luxury camps, authentic adventures, and unforgettable memories in the heart of the Sahara.</p>
+          <div class="footer-socials">
+            <a href="https://www.tiktok.com/@ergchegaga" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/ergchegaga___morocco_tour?igsh=MTc3NmN4cWYycHNwdQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/212699374176" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="tours.html">Desert Tours</a></li>
+            <li><a href="camp.html">Our Camp</a></li>
+            <li><a href="blog.html">Desert Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">FAQ's</a></li>
+          </ul>
+        </div>
+
+        <!-- Activities -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">ACTIVITIES</h4>
+          <ul class="footer-links">
+            <li><a href="trekking.html">Camel Trekking</a></li>
+            <li><a href="activities.html">Quad Biking</a></li>
+            <li><a href="activities.html">Sandboarding</a></li>
+            <li><a href="activities.html">4×4 Safari</a></li>
+            <li><a href="activities.html">Stargazing</a></li>
+            <li><a href="activities.html">Berber Music</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">CONTACT INFO</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> <span>M'hamid El Ghizlane, Zagora, Morocco</span></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+212699374176">+212 699 374 176</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ergchegagadesert19@gmail.com" target="_blank">ergchegagadesert19@gmail.com</a></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/212699374176" target="_blank">WhatsApp: +212 699 374 176</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Erg Chegaga. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="contact.html#faq">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=212699374176"></script>
+</body>
+</html>

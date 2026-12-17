@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Location — Erg Chegaga Sahara Tours</title>
+  <meta name="description" content="Get in touch with Erg Chegaga Desert Tours. Instant WhatsApp booking (+212 699 374 176), direct email (ergchegagadesert19@gmail.com), location guide, and tourist FAQs.">
+  <meta name="keywords" content="Contact Erg Chegaga, Erg Chegaga phone number, Erg Chegaga email, Mhamid desert tour contact, Morocco desert travel FAQ">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Us & Location — Erg Chegaga Desert Tours">
+  <meta property="og:description" content="Reach our Saharan travel team instantly on WhatsApp +212 699 374 176 or Email. We answer all booking questions and offer tailored desert advice.">
+  <meta property="og:image" content="images/hero-dunes.jpg">
+  <meta property="og:site_name" content="Erg Chegaga Desert Tours">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo-gold.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding: 160px 0 90px;
+      background: linear-gradient(180deg, rgba(15, 12, 10, 0.75) 0%, rgba(26, 20, 16, 0.95) 100%), url('images/hero-dunes.jpg') center/cover no-repeat;
+      text-align: center;
+      color: #fff;
+    }
+    .page-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #F4C465;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .page-hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #E2D9CC;
+    }
+    .badge-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(224, 134, 38, 0.2);
+      border: 1px solid #E08626;
+      color: #F4C465;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .contact-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    @media (max-width: 992px) {
+      .contact-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-box {
+      background: rgba(35, 27, 22, 0.85);
+      border: 1px solid rgba(224, 134, 38, 0.25);
+      border-radius: 16px;
+      padding: 35px;
+    }
+    .contact-box h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      color: #F4C465;
+      margin-bottom: 20px;
+    }
+    .form-group-custom {
+      margin-bottom: 20px;
+    }
+    .form-group-custom label {
+      display: block;
+      color: #E2D9CC;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .form-group-custom input,
+    .form-group-custom textarea {
+      width: 100%;
+      background: rgba(18, 14, 11, 0.9);
+      border: 1px solid rgba(224, 134, 38, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .form-group-custom input:focus,
+    .form-group-custom textarea:focus {
+      border-color: #E08626;
+      box-shadow: 0 0 10px rgba(224, 134, 38, 0.2);
+    }
+    .contact-info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .contact-info-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 25px;
+    }
+    .contact-info-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(224, 134, 38, 0.15);
+      border: 1px solid #E08626;
+      border-radius: 12px;
+      color: #F4C465;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-info-text h4 {
+      color: #F4C465;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .contact-info-text p, .contact-info-text a {
+      color: #D4C9BC;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .contact-info-text a:hover {
+      color: #F4C465;
+      text-decoration: underline;
+    }
+
+    /* FAQ accordion styling */
+    .faq-section {
+      margin-top: 60px;
+    }
+    .faq-item {
+      background: rgba(35, 27, 22, 0.7);
+      border: 1px solid rgba(224, 134, 38, 0.2);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px 25px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      color: #F4C465;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-answer {
+      padding: 0 25px 20px;
+      color: #D4C9BC;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    .faq-question i {
+      transition: transform 0.3s ease;
+      color: #E08626;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-text">Erg Chegaga</span>
+      <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+    </div>
+  </div>
+
+  <header id="main-header" class="nav-dark">
+    <div class="header-container">
+      <a href="index.html" class="header-logo" aria-label="Erg Chegaga Home">
+        <img src="images/logo-gold.png" alt="Erg Chegaga Logo">
+      </a>
+      <nav class="desktop-nav" id="desktop-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tours.html" class="nav-link">Tours</a>
+        <a href="activities.html" class="nav-link">Activities</a>
+        <a href="camp.html" class="nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="nav-link">Trekking</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://wa.me/212699374176?text=Hello!%20I%20have%20a%20question%20about%20booking." target="_blank" class="btn-primary header-cta">
+          <i class="fab fa-whatsapp"></i> Book Now
+        </a>
+        <button id="mobile-menu-open-btn" class="mobile-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">Menu</span>
+        <button id="mobile-menu-close-btn" class="mobile-drawer-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="tours.html" class="mobile-nav-link">Tours</a>
+        <a href="activities.html" class="mobile-nav-link">Activities</a>
+        <a href="camp.html" class="mobile-nav-link">Luxury Camp</a>
+        <a href="trekking.html" class="mobile-nav-link">Trekking</a>
+        <a href="blog.html" class="mobile-nav-link">Blog</a>
+        <a href="contact.html" class="mobile-nav-link active">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge-tag"><i class="fas fa-envelope-open-text"></i> We Are Here to Help</span>
+      <h1>Contact Us & Planning Your Visit</h1>
+      <p>Have questions about reaching Erg Chegaga, customizing a private tour, or booking our luxury camp? Reach out directly via WhatsApp or Email.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM & INFO GRID -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="contact-layout-grid">
+
+        <!-- CONTACT FORM -->
+        <div class="contact-box">
+          <h2><i class="fab fa-whatsapp" style="color:#25D366; margin-right: 8px;"></i> Send Instant WhatsApp Inquiry</h2>
+          <p style="color:#D4C9BC; margin-bottom: 25px; font-size:0.95rem;">Fill out this quick form and click submit to chat directly with our team on WhatsApp!</p>
+
+          <form id="page-contact-form">
+            <div class="form-group-custom">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" placeholder="Your Name (e.g. Sarah Smith)" required>
+            </div>
+            <div class="form-group-custom">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group-custom">
+              <label for="contact-subject">Tour / Interest</label>
+              <input type="text" id="contact-subject" placeholder="e.g. 2-Day 4x4 Tour / Quad / Luxury Camp" required>
+            </div>
+            <div class="form-group-custom">
+              <label for="contact-message">Your Message or Travel Dates</label>
+              <textarea id="contact-message" rows="4" placeholder="Tell us how many people, preferred dates, or special requests..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; background:#25D366; border-color:#25D366; font-size:1.05rem; padding: 14px;">
+              <i class="fab fa-whatsapp"></i> Send via WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <!-- DIRECT CONTACT INFO -->
+        <div class="contact-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h2><i class="fas fa-address-card" style="color:#E08626; margin-right: 8px;"></i> Direct Contact Channels</h2>
+            <p style="color:#D4C9BC; margin-bottom: 30px; font-size:0.95rem;">Prefer writing an email or calling us directly? Choose your preferred method below:</p>
+
+            <ul class="contact-info-list">
+              <li class="contact-info-item">
+                <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="contact-info-text">
+                  <h4>WhatsApp & Phone Hotline</h4>
+                  <p><a href="https://wa.me/212699374176" target="_blank">+212 699 374 176 (Click to Chat)</a></p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-info-text">
+                  <h4>Official Email</h4>
+                  <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ergchegagadesert19@gmail.com" target="_blank">ergchegagadesert19@gmail.com (Open in Gmail)</a></p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-info-text">
+                  <h4>Main Headquarters</h4>
+                  <p>M'Hamid El Ghizlane, Zagora Province, Draa-Tafilalet, Morocco</p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-info-icon"><i class="fab fa-instagram"></i></div>
+                <div class="contact-info-text">
+                  <h4>Follow Our Adventures</h4>
+                  <p>
+                    <a href="https://www.instagram.com/ergchegaga___morocco_tour?igsh=MTc3NmN4cWYycHNwdQ%3D%3D&utm_source=qr" target="_blank">Instagram: @ergchegaga___morocco_tour</a><br>
+                    <a href="https://www.tiktok.com/@ergchegaga" target="_blank">TikTok: @ergchegaga</a>
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div style="background: rgba(224, 134, 38, 0.1); border: 1px solid rgba(224, 134, 38, 0.3); border-radius: 12px; padding: 20px; text-align: center;">
+            <h4 style="color:#F4C465; margin-bottom: 6px;"><i class="fas fa-clock"></i> Fast Response Time</h4>
+            <p style="color:#D4C9BC; font-size: 0.9rem; margin:0;">We reply to all WhatsApp messages and emails within 15–30 minutes!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ ACCORDION SECTION -->
+      <div class="faq-section" id="faq">
+        <div style="text-align: center; margin-bottom: 35px;">
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; color: #F4C465;">Frequently Asked Questions (FAQ)</h2>
+          <p style="color: #D4C9BC;">Quick answers to common questions about traveling to Erg Chegaga</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How do I get to Erg Chegaga from Marrakech or Ouarzazate? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">We provide private 4x4 pickup directly from your hotel or riad in Marrakech, Ouarzazate, or Zagora. Alternatively, you can drive to M'Hamid El Ghizlane where our 4x4 team will meet you to guide you through the dunes.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What is the difference between Erg Chegaga and Erg Chebbi (Merzouga)? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Erg Chegaga is Morocco's largest and most authentic sand dune wilderness (dunes up to 300m high). Unlike Merzouga which has paved roads next to camps, Erg Chegaga requires 2 hours of off-road 4x4 driving, offering far greater solitude, raw beauty, and quiet.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Are there private en-suite bathrooms in the Luxury Camp? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes! Every luxury tent in our camp comes with its own private en-suite bathroom featuring hot water showers, flushing toilets, clean towels, and eco-friendly toiletries.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What should I pack for a desert trip? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">We recommend comfortable lightweight clothing for daytime, a warm jacket or fleece for cool desert evenings, sunglasses, sunscreen, a hat/scarf, comfortable walking shoes, and camera chargers.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Is quad biking and sandboarding included? <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Sandboards are available complimentary at our luxury camp! Quad biking sessions can be easily added to any tour package upon request.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CROSS LINKING SECTION -->
+  <section class="section-padding" style="background: rgba(26, 20, 16, 0.95); border-top: 1px solid rgba(224, 134, 38, 0.2); text-align: center;">
+    <div class="container">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; color: #F4C465; margin-bottom: 15px;">Explore Our Sahara Experiences</h2>
+      <p style="color: #D4C9BC; max-width: 650px; margin: 0 auto 30px;">Navigate directly to our tours, luxury camp, and activity guides:</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="tours.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-compass"></i> Desert Tours
+        </a>
+        <a href="activities.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-bolt"></i> Activities
+        </a>
+        <a href="camp.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-campground"></i> Luxury Camp
+        </a>
+        <a href="trekking.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-hiking"></i> 9-Day Nomad Trek
+        </a>
+        <a href="blog.html" class="btn-primary" style="background: rgba(224, 134, 38, 0.15); border-color: #E08626; color: #F4C465;">
+          <i class="fas fa-newspaper"></i> Desert Blog
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <img src="images/logo-gold.png" alt="Erg Chegaga Logo" class="footer-logo">
+          <p class="footer-about">Experience the untouched beauty of Morocco's largest sand sea. Luxury camps, authentic adventures, and unforgettable memories in the heart of the Sahara.</p>
+          <div class="footer-socials">
+            <a href="https://www.tiktok.com/@ergchegaga" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/ergchegaga___morocco_tour?igsh=MTc3NmN4cWYycHNwdQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/212699374176" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">QUICK LINKS</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="tours.html">Desert Tours</a></li>
+            <li><a href="camp.html">Our Camp</a></li>
+            <li><a href="blog.html">Desert Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">FAQ's</a></li>
+          </ul>
+        </div>
+
+        <!-- Activities -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">ACTIVITIES</h4>
+          <ul class="footer-links">
+            <li><a href="trekking.html">Camel Trekking</a></li>
+            <li><a href="activities.html">Quad Biking</a></li>
+            <li><a href="activities.html">Sandboarding</a></li>
+            <li><a href="activities.html">4×4 Safari</a></li>
+            <li><a href="activities.html">Stargazing</a></li>
+            <li><a href="activities.html">Berber Music</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-links-group">
+          <h4 class="footer-heading">CONTACT INFO</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> <span>M'hamid El Ghizlane, Zagora, Morocco</span></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+212699374176">+212 699 374 176</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ergchegagadesert19@gmail.com" target="_blank">ergchegagadesert19@gmail.com</a></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/212699374176" target="_blank">WhatsApp: +212 699 374 176</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Erg Chegaga. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="contact.html#faq">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=212699374176"></script>
+  <script>
+    // Page contact form to WhatsApp formatting
+    const pageForm = document.getElementById('page-contact-form');
+    if (pageForm) {
+      pageForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value;
+        const email = document.getElementById('contact-email').value;
+        const subject = document.getElementById('contact-subject').value;
+        const message = document.getElementById('contact-message').value;
+
+        const waText = `Hello Erg Chegaga!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Interest/Tour:* ${encodeURIComponent(subject)}%0A*Message:* ${encodeURIComponent(message)}`;
+        window.open(`https://wa.me/212699374176?text=${waText}`, '_blank');
+      });
+    }
+
+    // FAQ Accordion Toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

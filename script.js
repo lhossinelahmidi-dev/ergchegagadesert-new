@@ -1,0 +1,1171 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Preloader
+    const preloader = document.getElementById('preloader');
+    function dismissPreloader() {
+        if (preloader && preloader.style.display !== 'none') {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 600);
+        }
+    }
+    if (preloader) {
+        window.addEventListener('load', () => {
+            setTimeout(dismissPreloader, 800);
+        });
+        // Fallback: force-hide preloader after 3s even if load event is slow
+        setTimeout(dismissPreloader, 3000);
+    }
+
+
+    // 2. Navigation
+    const header = document.getElementById('main-header');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    
+    window.addEventListener('scroll', () => {
+        // Toggle .nav-scrolled
+        if (window.scrollY > 100) {
+            header.classList.add('nav-scrolled');
+            header.classList.remove('nav-transparent');
+        } else {
+            header.classList.remove('nav-scrolled');
+            header.classList.add('nav-transparent');
+        }
+
+        // Active link highlighting
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= (sectionTop - 150)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') && link.getAttribute('href').includes(current) && current !== '') {
+                link.classList.add('active');
+            }
+        });
+    }, { passive: true });
+
+    // Smooth scroll for all nav links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#') && targetId !== '#') {
+                e.preventDefault();
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+
+    // 3. Mobile Menu
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileMenuOpenBtn = document.getElementById('mobile-menu-open-btn');
+    const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    const mobileBackdrop = document.querySelector('.mobile-drawer-backdrop');
+    
+    function openMobileMenu() {
+        if(mobileMenuDrawer) {
+            mobileMenuDrawer.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeMobileMenu() {
+        if(mobileMenuDrawer) {
+            mobileMenuDrawer.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
+    if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+    
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    if (mobileBackdrop) {
+        mobileBackdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    // 4. Hero Slider
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const heroSection = document.querySelector('.hero-section');
+    let currentSlide = 0;
+    let slideInterval;
+    const slideDuration = 6000;
+
+    function goToSlide(n) {
+        if (!slides.length) return;
+        slides[currentSlide].classList.remove('active');
+        if(dots[currentSlide]) dots[currentSlide].classList.remove('active');
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        if(dots[currentSlide]) dots[currentSlide].classList.add('active');
+    }
+
+    function nextSlide() {
+        goToSlide(currentSlide + 1);
+    }
+
+    function startSlideShow() {
+        if(slides.length > 1) {
+            slideInterval = setInterval(nextSlide, slideDuration);
+        }
+    }
+
+    function stopSlideShow() {
+        clearInterval(slideInterval);
+    }
+
+    if (slides.length > 0) {
+        startSlideShow();
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', stopSlideShow);
+            heroSection.addEventListener('mouseleave', startSlideShow);
+        }
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                stopSlideShow();
+                startSlideShow();
+            });
+        });
+    }
+
+    // 5. Scroll Reveal Animations
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-up, .reveal-scale');
+    const revealOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, revealOptions);
+
+    revealElements.forEach((el, index) => {
+        // Stagger animations for grid children
+        const parent = el.parentElement;
+        if (parent && (parent.classList.contains('activities-grid') || 
+                       parent.classList.contains('packages-grid') || 
+                       parent.classList.contains('gallery-grid') ||
+                       parent.classList.contains('testimonials-grid') ||
+                       parent.classList.contains('stats-grid'))) {
+            const siblings = Array.from(parent.children);
+            const childIndex = siblings.indexOf(el);
+            el.style.transitionDelay = `${childIndex * 0.1}s`;
+        }
+        revealObserver.observe(el);
+    });
+
+    // Fallback: force-reveal all hidden elements after 4s (safety net for trekking page etc.)
+    setTimeout(() => {
+        revealElements.forEach(el => {
+            if (!el.classList.contains('revealed')) {
+                el.classList.add('revealed');
+            }
+        });
+    }, 4000);
+
+    // 6. Gallery Lightbox
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-image');
+    const lightboxCloseBtn = document.querySelector('.lightbox-close');
+    const lightboxPrev = document.querySelector('.lightbox-prev');
+    const lightboxNext = document.querySelector('.lightbox-next');
+    let currentImageIndex = 0;
+
+    const galleryImages = [];
+    galleryItems.forEach(item => {
+        const img = item.querySelector('img');
+        if (img) galleryImages.push(img.getAttribute('src'));
+    });
+
+    function openLightbox(index) {
+        if(!lightbox || !lightboxImg || !galleryImages.length) return;
+        currentImageIndex = index;
+        lightboxImg.setAttribute('src', galleryImages[index]);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        if(!lightbox) return;
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+        let newIndex = currentImageIndex + dir;
+        if (newIndex < 0) newIndex = galleryImages.length - 1;
+        if (newIndex >= galleryImages.length) newIndex = 0;
+        openLightbox(newIndex);
+    }
+
+    galleryItems.forEach((item, index) => {
+        item.addEventListener('click', () => {
+            openLightbox(index);
+        });
+        item.style.cursor = 'pointer';
+    });
+
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+                closeLightbox();
+            }
+        });
+    }
+    if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(-1); });
+    if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(1); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    // 7. Counter Animation
+    const counters = document.querySelectorAll('.stat-number');
+    let countersStarted = false;
+
+    function animateCounters() {
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target')) || 0;
+            const decimals = parseInt(counter.getAttribute('data-decimals')) || 0;
+            const duration = 2000;
+            let startTime = null;
+
+            function updateCounter(currentTime) {
+                if (!startTime) startTime = currentTime;
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                
+                // Ease out cubic
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = eased * target;
+
+                if (decimals > 0) {
+                    counter.innerText = current.toFixed(decimals);
+                } else {
+                    counter.innerText = Math.floor(current).toLocaleString();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    if (decimals > 0) {
+                        counter.innerText = target.toFixed(decimals);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                }
+            }
+            requestAnimationFrame(updateCounter);
+        });
+    }
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection && counters.length > 0) {
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !countersStarted) {
+                countersStarted = true;
+                animateCounters();
+                statsObserver.unobserve(statsSection);
+            }
+        }, { threshold: 0.5 });
+        statsObserver.observe(statsSection);
+    }
+
+    // 8. Parallax Effect on Hero
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    if (heroSlides.length > 0) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled < window.innerHeight) {
+                heroSlides.forEach(slide => {
+                    slide.style.backgroundPositionY = `${scrolled * 0.4}px`;
+                });
+            }
+        }, { passive: true });
+    }
+
+    // 9. WhatsApp Button
+    const whatsappBtn = document.getElementById('whatsapp-float');
+    if (whatsappBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                whatsappBtn.classList.add('visible');
+            } else {
+                whatsappBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+    }
+
+    // 10. Form Handling - Direct WhatsApp Redirect
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            const requiredFields = contactForm.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('error');
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+
+            if (isValid) {
+                const name = document.getElementById('contact-name')?.value.trim() || '';
+                const email = document.getElementById('contact-email')?.value.trim() || '';
+                const subjectSelect = document.getElementById('contact-subject');
+                const subject = subjectSelect ? (subjectSelect.options[subjectSelect.selectedIndex]?.text || 'General Inquiry') : 'General Inquiry';
+                const message = document.getElementById('contact-message')?.value.trim() || '';
+
+                const whatsappText = `Hello Erg Chegaga!\n\n📌 *New Contact Inquiry*\n👤 *Name:* ${name}\n📧 *Email:* ${email}\n🏷️ *Subject:* ${subject}\n\n💬 *Message:*\n${message}`;
+
+                const whatsappUrl = `https://wa.me/212699374176?text=${encodeURIComponent(whatsappText)}`;
+
+                if (formSuccess) {
+                    formSuccess.style.display = 'flex';
+                    setTimeout(() => {
+                        formSuccess.style.display = 'none';
+                    }, 5000);
+                }
+
+                // Open WhatsApp with pre-filled message
+                window.open(whatsappUrl, '_blank');
+                contactForm.reset();
+            }
+        });
+
+        // Remove error styling on input
+        contactForm.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('input', () => {
+                field.classList.remove('error');
+            });
+        });
+    }
+
+    // 11. Scroll indicator hide on scroll
+    const scrollIndicator = document.querySelector('.hero-scroll-indicator');
+    if (scrollIndicator) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200) {
+                scrollIndicator.style.opacity = '0';
+                scrollIndicator.style.pointerEvents = 'none';
+            } else {
+                scrollIndicator.style.opacity = '1';
+                scrollIndicator.style.pointerEvents = 'auto';
+            }
+        }, { passive: true });
+    }
+
+    // =========================================================================
+    // 12. Blog System & Article Reader Modal
+    // =========================================================================
+    const articlesData = {
+        "1": {
+            title: "The Best Time to Visit Erg Chegaga: A Seasonal Guide",
+            category: "Travel Guide",
+            date: "August 5, 2026",
+            readTime: "5 min read",
+            image: "images/blog-sunrise.jpg",
+            author: "Hassan Al-Sahraoui (Lead Desert Guide)",
+            content: `
+                <p>The Moroccan Sahara is a land of dramatic temperature swings and endless shifting horizons. Understanding the seasons at <strong>Erg Chegaga</strong> ensures you experience the dunes at their golden, tranquil best.</p>
+                
+                <h3>Autumn (October to November): The Golden Season</h3>
+                <p>Autumn is widely regarded by Berber guides as the supreme window for exploring Erg Chegaga. Daytime temperatures hover between a comfortable 24°C and 28°C, while night temperatures are mild enough for comfortable campfires without extreme chill. The low autumn sun casts extra-long golden shadows over the 300-meter dune ridges.</p>
+
+                <div class="modal-pull-quote">
+                    "In autumn, the desert light softens into molten amber, making every single sand ridge look like a masterpiece painted by the wind."
+                </div>
+
+                <h3>Winter (December to February): Crystal Skies & Stargazing</h3>
+                <p>Winter brings crisp, sunny days (around 18°C–22°C) and cold, starry nights where temperatures can dip near freezing (4°C–8°C). If you dream of astrophotography and seeing the Milky Way in absolute zero light pollution, winter provides the cleanest, clearest atmospheric viewing in North Africa.</p>
+
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-compass"></i> Seasonal Travel Tips</h4>
+                    <ul>
+                        <li><strong>Best Overall:</strong> October – April for prime trekking weather.</li>
+                        <li><strong>Winter Essentials:</strong> Pack heavy thermal fleece and woolen socks for camp nights.</li>
+                        <li><strong>Avoid:</strong> Mid-July to late August, where daytime temperatures frequently surpass 45°C.</li>
+                    </ul>
+                </div>
+
+                <h3>Spring (March to May): Wild Blooms & Gentle Warmth</h3>
+                <p>Spring brings warm breezes and rare desert flora blooming in dry riverbeds (wadis). It's an energetic season for quad safaris and multi-day camel caravans across the dunes of Iriki.</p>
+            `
+        },
+        "2": {
+            title: "The Art of Berber Hospitality: Tea, Music & Traditions",
+            category: "Culture & Heritage",
+            date: "July 22, 2026",
+            readTime: "4 min read",
+            image: "images/blog-tea.jpg",
+            author: "Youssef Chegaga (Cultural Host)",
+            content: `
+                <p>Hospitality in the Moroccan Sahara is not merely a custom — it is a sacred creed forged through thousands of years of survival in one of Earth's harshest yet most poetic landscapes.</p>
+
+                <h3>The Three Glasses of Maghrebi Mint Tea</h3>
+                <p>When you arrive at our camp at Erg Chegaga, the first gesture you will receive is a steaming glass of <em>Atay</em> (Moroccan mint tea with gunpowder green tea, fresh spearmint, and desert herbs). In nomadic tradition, tea is always served in three consecutive rounds, each carrying a timeless poetic meaning:</p>
+
+                <div class="modal-pull-quote">
+                    "The first glass is gentle as life. The second is strong as love. The third is bitter as death." — Traditional Saharan Proverb
+                </div>
+
+                <h3>Desert Drumming & Campfire Songs</h3>
+                <p>As darkness envelops the dunes and the campfire crackles to life, our Berber hosts bring out traditional pottery drums (<em>tbel</em>) and metal castanets (<em>qraqeb</em>). The hypnotic rhythms of Saharan blues and nomadic poetry connect you to a lineage of desert travelers spanning millennia.</p>
+
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-heart"></i> Berber Etiquette for Travelers</h4>
+                    <ul>
+                        <li>Accept tea with your right hand as a sign of respect.</li>
+                        <li>Feel free to join the drum circle — clapping along is universally welcomed!</li>
+                        <li>Learn the greeting <em>"Salam Alaykum"</em> and <em>"Tanmirt"</em> (Thank you in Berber).</li>
+                    </ul>
+                </div>
+            `
+        },
+        "3": {
+            title: "What to Pack for Your Sahara Desert Adventure",
+            category: "Packing & Tips",
+            date: "July 10, 2026",
+            readTime: "4 min read",
+            image: "images/blog-packing.jpg",
+            author: "Fatima Zahra (Travel Specialist)",
+            content: `
+                <p>Packing for Erg Chegaga requires smart preparation: you need gear that protects you from bright daytime sun, fine desert sand, and chilly night breezes without overpacking.</p>
+
+                <h3>1. Clothing: Breathable Layers</h3>
+                <p>Opt for loose, lightweight fabrics in cotton or linen for the day (neutral earthy colors like beige, khaki, or white reflect heat). For the evening, bring a warm down jacket, beanie, and thermal base layers as desert temperatures drop rapidly after sunset.</p>
+
+                <h3>2. Traditional Desert Scarf (Cheche / Tagelmust)</h3>
+                <p>The 4-meter indigo or terracotta cotton scarf worn by Touareg and Berber nomads is the ultimate multi-tool: it protects your face from windblown sand, shades your neck from UV rays, and keeps you warm at dusk.</p>
+
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-suitcase"></i> Essential Packing Checklist</h4>
+                    <ul>
+                        <li><strong>Footwear:</strong> Closed-toe breathable hiking boots + flip-flops/sandals for inside camp.</li>
+                        <li><strong>Sun Defense:</strong> High SPF 50+ sunscreen, polarized sunglasses (UV400), lip balm with SPF.</li>
+                        <li><strong>Electronics:</strong> Power bank (camps use solar energy), zip-lock dust bags for camera lenses.</li>
+                        <li><strong>Hydration:</strong> Reusable insulated water bottle (keeps water refreshingly cold).</li>
+                    </ul>
+                </div>
+            `
+        },
+        "4": {
+            title: "Stargazing at Erg Chegaga: Why It's One of Earth's Darkest Skies",
+            category: "Adventure",
+            date: "June 28, 2026",
+            readTime: "6 min read",
+            image: "images/hero-milkyway.jpg",
+            author: "Astronomy & Trekking Guide",
+            content: `
+                <p>Because Erg Chegaga is situated more than 60 kilometers of off-road desert away from the nearest town (M'hamid El Ghizlane), light pollution is practically zero (Class 1 on the Bortle Scale). Looking up here is an overwhelming, humbling encounter with the cosmos.</p>
+
+                <h3>The Milky Way in High Definition</h3>
+                <p>On moonless nights, the galactic core of the Milky Way is clearly visible with the naked eye, appearing as a luminous celestial river spanning from horizon to horizon above the silent dunes.</p>
+
+                <div class="modal-pull-quote">
+                    "Under the Chegaga night sky, you realize stars are not distant specks; they are an intimate dome enclosing you in eternal peace."
+                </div>
+
+                <h3>Astrophotography Tips</h3>
+                <p>Bring a sturdy tripod, a wide-angle lens with an aperture of f/2.8 or wider, and set your exposure to 15–20 seconds at ISO 3200 to capture the sand dunes glowing under pure starlight.</p>
+            `
+        },
+        "5": {
+            title: "Erg Chebbi vs Erg Chegaga: Which Moroccan Desert is Best?",
+            category: "Travel Guide",
+            date: "June 15, 2026",
+            readTime: "5 min read",
+            image: "images/gallery-dunes.jpg",
+            author: "Sahara Expedition Team",
+            content: `
+                <p>Morocco is blessed with two spectacular dune fields: <strong>Erg Chebbi</strong> (near Merzouga) and <strong>Erg Chegaga</strong> (near Zagora & M'hamid). While Chebbi is more accessible via paved asphalt, Chegaga offers what true adventurers seek: unvarnished wilderness and profound tranquility.</p>
+
+                <h3>Scale & Authenticity</h3>
+                <p>Erg Chegaga is dramatically larger — spanning over 40 km in length and 15 km in width with towering dunes reaching 300 meters high. Because reaching it requires a 2-hour 4x4 off-road safari, you encounter far fewer crowds, no commercial bus tours, and an untouched Sahara environment.</p>
+
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-check-double"></i> Comparison Summary</h4>
+                    <ul>
+                        <li><strong>Erg Chegaga:</strong> Wild, remote, authentic glamping, endless dune fields, peaceful silence.</li>
+                        <li><strong>Erg Chebbi:</strong> Closer to town, hotels directly on the dune edge, paved roads, busier.</li>
+                    </ul>
+                </div>
+            `
+        },
+        "6": {
+            title: "How to Ride a Camel Like a Pro: Nomad Tips for Trekking",
+            category: "Adventure",
+            date: "May 30, 2026",
+            readTime: "4 min read",
+            image: "images/activity-camel.jpg",
+            author: "Trekking Team Erg Chegaga",
+            content: `
+                <p>Riding a dromedary (single-humped camel) across golden Saharan dunes is an iconic Moroccan experience. Here is how to ride gracefully, comfortably, and safely with our nomadic guides.</p>
+
+                <h3>Mounting and Dismounting</h3>
+                <p>When the camel stands up or sits down, it leans backward first then lunges forward. Lean back in your saddle when the camel rises, and hold onto the wooden saddle handle firmly.</p>
+
+                <h3>Find the Rhythm</h3>
+                <p>Lean slightly backward when your camel stands up, and lean gently forward when it kneels down. Keep your posture relaxed, breathe deeply, and allow your body to gently sway in rhythm with the camel's stride across the golden sands.</p>
+            `
+        },
+        "7": {
+            title: "Kasbah Om Hanch in Foum Zguid: Hidden Heritage of Southern Morocco",
+            category: "Heritage & Culture",
+            date: "August 12, 2026",
+            readTime: "5 min read",
+            image: "images/kasbah-om-hanch.jpg",
+            author: "Cultural Heritage Guide",
+            content: `
+                <p><strong>Kasbah Om Hanch</strong> in Foum Zguid is a fascinating cultural site for travelers who want to discover the authentic heritage of southern Morocco before heading into the Sahara Desert.</p>
+
+                <p>Located in Foum Zguid, one of the main gateways to Erg Chegaga, the kasbah offers visitors an opportunity to experience traditional earthen architecture, local history, and the authentic atmosphere of a historic desert town.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                    <img src="images/kasbah-om-hanch.jpg" alt="Narrow Streets of Kasbah Om Hanch" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <img src="images/kasbah-om-hanch-towers.jpg" alt="Kasbah Om Hanch Towers and Palms" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <img src="images/kasbah-om-hanch-oasis.jpg" alt="Foum Zguid Oasis and Ruins" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                </div>
+
+                <h3>Discover Kasbah Om Hanch</h3>
+                <p>Built using traditional earthen adobe architecture, Kasbah Om Hanch reflects the centuries-old building traditions of the region. Its historic walls, shaded passages, and distinctive fortress architecture provide an intimate glimpse into the lifestyle and heritage of southern Moroccan communities.</p>
+
+                <p>Walking through the kasbah with a local guide allows you to discover untold stories, traditions, and aspects of everyday life that are difficult to experience on a typical tourist route.</p>
+
+                <div class="modal-pull-quote">
+                    "Foum Zguid is more than just a starting point for a desert excursion — it is a vibrant crossroads connecting the Anti-Atlas mountains with the boundless Sahara."
+                </div>
+
+                <h3>Things to Experience Around Foum Zguid & Om Hanch</h3>
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-landmark"></i> Top Highlights</h4>
+                    <ul>
+                        <li><strong>Traditional Architecture:</strong> Explore ancient fortified earthen passageways and towers.</li>
+                        <li><strong>Lake Iriki Crossing:</strong> Traverse the vast dry salt plains of the legendary Paris-Dakar track.</li>
+                        <li><strong>Erg Chegaga Dunes:</strong> Reach Morocco’s tallest 300m wild dunes by 4x4.</li>
+                        <li><strong>Camel Trekking & Glamping:</strong> Sunset rides and magical campfire nights under unpolluted stars.</li>
+                        <li><strong>Nomad Communities:</strong> Meet local artisans and learn about desert traditions.</li>
+                    </ul>
+                </div>
+
+                <h3>From Foum Zguid to Erg Chegaga</h3>
+                <p>After exploring the cultural heritage of Foum Zguid and Kasbah Om Hanch, continue your adventure towards the Sahara by 4x4. Discover Foum Zguid. Discover Kasbah Om Hanch. Then experience the magic of Erg Chegaga.</p>
+            `
+        },
+        "8": {
+            title: "Yoga in the Sahara Desert: A Unique Experience at Erg Chegaga",
+            category: "Wellness & Retreat",
+            date: "August 13, 2026",
+            readTime: "4 min read",
+            image: "images/activity-yoga.jpg",
+            author: "Wellness & Yoga Team",
+            content: `
+                <p>Experience the magic of <strong>Yoga in the Sahara Desert at Erg Chegaga</strong>, one of Morocco’s most spectacular and peaceful desert destinations. Practicing yoga surrounded by the golden dunes, open sky and silence of the Sahara creates a unique opportunity to reconnect with yourself, relax your body and clear your mind.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                    <img src="images/activity-yoga.jpg" alt="Sunset Sun Salutation Yoga on Dunes" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <img src="images/yoga-meditation.jpg" alt="Nomad Dune Meditation Group" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <img src="images/yoga-sunset-carpets.jpg" alt="Sunset Yoga Session on Berber Carpets" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <img src="images/yoga-downward-dog.jpg" alt="Downward Dog Yoga in Sahara Sand" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                </div>
+
+                <h3>Mindfulness, Breathwork & Movement</h3>
+                <p>Our Sahara Desert Yoga experience combines traditional yoga practices with the natural beauty of Erg Chegaga, offering a peaceful setting for stretching, meditation, breathwork and mindfulness. Enjoy a morning yoga session at sunrise or a relaxing sunset yoga session in the Sahara, surrounded by endless dunes and breathtaking desert landscapes.</p>
+
+                <div class="modal-pull-quote">
+                    "Surrounded by the golden dunes and the profound silence of the Sahara, every breath becomes deeper and every movement more grounding."
+                </div>
+
+                <h3>Yoga Retreats & Private Sessions</h3>
+                <p>Whether you are looking for a Yoga Retreat in Morocco, a wellness experience, a private desert escape or a unique activity during your Erg Chegaga Desert Tour, yoga in the Sahara is an unforgettable experience. Join us for a peaceful journey combining yoga, meditation, nature and authentic Moroccan desert culture in the heart of the Sahara.</p>
+
+                <div class="modal-tips-box">
+                    <h4><i class="fas fa-spa"></i> What's Included in Sahara Yoga</h4>
+                    <ul>
+                        <li><strong>Sunrise / Sunset Sessions:</strong> Guided meditation, asanas & breathwork.</li>
+                        <li><strong>Equipment:</strong> Traditional Berber carpets and yoga mats provided.</li>
+                        <li><strong>Setting:</strong> Pure silence on top of 300-meter golden sand dunes.</li>
+                        <li><strong>Refreshments:</strong> Fresh herbal Moroccan mint tea and mineral water.</li>
+                    </ul>
+                </div>
+            `
+        }
+    };
+
+    const articleModal = document.getElementById('article-modal');
+    const articleModalContent = document.getElementById('article-modal-content');
+    const articleModalClose = document.getElementById('article-modal-close');
+    const articleModalBackdrop = document.querySelector('.article-modal-backdrop');
+
+    function openArticle(articleId) {
+        const article = articlesData[articleId] || articlesData["1"];
+        if (!articleModal || !articleModalContent) return;
+
+        articleModalContent.innerHTML = `
+            <img src="${article.image}" alt="${article.title}" class="modal-article-hero">
+            <span class="modal-article-tag">${article.category}</span>
+            <h2 class="modal-article-title">${article.title}</h2>
+            <div class="modal-article-meta">
+                <span><i class="fas fa-user-edit"></i> ${article.author}</span>
+                <span><i class="fas fa-calendar-alt"></i> ${article.date}</span>
+                <span><i class="fas fa-clock"></i> ${article.readTime}</span>
+            </div>
+            <div class="modal-article-body">
+                ${article.content}
+            </div>
+            <div class="modal-booking-cta">
+                <h4>Ready to Experience Erg Chegaga?</h4>
+                <p>Ask our local Berber team any questions or book your custom Sahara itinerary.</p>
+                <a href="https://wa.me/212699374176?text=Hello!%20I%20read%20your%20article%20'${encodeURIComponent(article.title)}'%20and%20want%20more%20information." target="_blank" class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        `;
+
+        articleModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticle() {
+        if (articleModal) {
+            articleModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Attach click listeners to all open-article buttons & cards
+    document.querySelectorAll('.open-article-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const articleId = btn.getAttribute('data-article') || "1";
+            openArticle(articleId);
+        });
+    });
+
+    document.querySelectorAll('.blog-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            const btn = card.querySelector('.open-article-btn');
+            if (btn) {
+                const articleId = btn.getAttribute('data-article') || "1";
+                openArticle(articleId);
+            }
+        });
+    });
+
+    if (articleModalClose) articleModalClose.addEventListener('click', closeArticle);
+    if (articleModalBackdrop) articleModalBackdrop.addEventListener('click', closeArticle);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && articleModal && articleModal.classList.contains('open')) {
+            closeArticle();
+        }
+    });
+
+    // 13. Blog Category Filter (blog.html)
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const blogCards = document.querySelectorAll('.blog-grid-full .blog-card');
+
+    if (filterBtns.length > 0 && blogCards.length > 0) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                blogCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    if (filterValue === 'all' || cardCat === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    // 14. Blog Search Filter (blog.html)
+    const searchInput = document.getElementById('blog-search-input');
+    if (searchInput && blogCards.length > 0) {
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            blogCards.forEach(card => {
+                const title = card.querySelector('.blog-title')?.innerText.toLowerCase() || '';
+                const desc = card.querySelector('.blog-excerpt')?.innerText.toLowerCase() || '';
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // =========================================================================
+    // 15. Desert Tours System & Tour Details Modal
+    // =========================================================================
+    const toursData = {
+        "1": {
+            title: "Tour Marrakech / Erg Chegaga",
+            duration: "3 Days / 2 Nights",
+            route: "Marrakech ➔ Ait Ben Haddou ➔ Zagora ➔ Erg Chegaga ➔ Lake Iriqui ➔ Marrakech",
+            image: "images/tour-ait-ben-haddou.jpg",
+            pricing: [
+                { label: "2 People", amount: "€500", period: "/ person", featured: false },
+                { label: "More than 2 People", amount: "€400", period: "/ person", featured: true }
+            ],
+            itinerary: [
+                {
+                    dayNumber: "01",
+                    dayTag: "Day One",
+                    title: "Marrakech – Ait Ben Haddou – Ouarzazate – Zagora",
+                    icon: "fa-mountain",
+                    steps: [
+                        "Early morning departure from Marrakech in a comfortable private A/C vehicle.",
+                        "Scenic drive across the High Atlas Mountains via the panoramic Tizi n’Tichka pass (2,260m).",
+                        "Guided visit of the famous fortified ksar of Ait Ben Haddou (UNESCO World Heritage site).",
+                        "Continue through Ouarzazate and traverse the lush Draa Valley with thousands of date palms and historic ksour.",
+                        "Arrival in Zagora, traditional Moroccan dinner and overnight stay in an authentic riad/guesthouse."
+                    ]
+                },
+                {
+                    dayNumber: "02",
+                    dayTag: "Day Two",
+                    title: "Zagora – Tamegroute – Mhamid – Chegaga Desert",
+                    icon: "fa-campground",
+                    steps: [
+                        "Breakfast at the riad and departure along the serene Draa Valley.",
+                        "Cultural stop in Tamegroute to visit the ancient Koranic library and traditional green pottery workshops.",
+                        "Arrival in M’hamid El Ghizlane, the gateway oasis where the paved road ends.",
+                        "Switch to 4x4 for an exciting 60 km off-road desert safari across dunes and hamada to the great dunes of Erg Chegaga.",
+                        "Sunset camel trek along the 300-meter dune ridge with golden panoramic views.",
+                        "Evening campfire gathering with live Berber drumming, nomadic songs, and mint tea.",
+                        "Delicious traditional dinner and overnight stay in luxury nomad tented camp."
+                    ]
+                },
+                {
+                    dayNumber: "03",
+                    dayTag: "Day Three",
+                    title: "Chegaga – Lake Iriqui – Foum Zguid – Marrakech",
+                    icon: "fa-sun",
+                    steps: [
+                        "Early wake-up to experience the peaceful desert sunrise over the dunes.",
+                        "Freshly prepared breakfast at the camp.",
+                        "Cross the wild desert expanses via the legendary old Paris-Dakar rally track.",
+                        "Pass through the vast dried salt flats of Lake Iriqui and the frontier town of Foum Zguid.",
+                        "Authentic lunch on the road in the Berber carpet-weaving capital of Taznakht.",
+                        "Scenic return drive to Marrakech, arriving in the late afternoon/early evening."
+                    ]
+                }
+            ],
+            included: [
+                "Hotel / Riad in Zagora (Dinner & Overnight)",
+                "Private transportation (Comfortable A/C vehicle & 4x4 safari)",
+                "Desert camp ⛺️ with breakfast 🥞 and dinner 🍽️",
+                "Sunset camel trek across the dunes 🐪",
+                "Traditional Berber lunch in Taznakht"
+            ],
+            notIncluded: [
+                "Lunch on Day 1",
+                "Drinks & personal extras"
+            ]
+        },
+        "2": {
+            title: "Tour Ouarzazate / Erg Chegaga",
+            duration: "3 Days / 2 Nights",
+            route: "Ouarzazate ➔ Draa Valley ➔ Zagora ➔ Erg Chegaga ➔ Lake Iriqui ➔ Ouarzazate",
+            image: "images/tour-ouarzazate.jpg",
+            pricing: [
+                { label: "2 People", amount: "€500", period: "/ person", featured: false },
+                { label: "More than 2 People", amount: "€400", period: "/ person", featured: true }
+            ],
+            itinerary: [
+                {
+                    dayNumber: "01",
+                    dayTag: "Day One",
+                    title: "Ouarzazate – Draa Valley – Zagora",
+                    icon: "fa-mountain-sun",
+                    steps: [
+                        "Morning departure from Ouarzazate in a private comfortable A/C vehicle.",
+                        "Cross the scenic Tizi n’Tinififft pass (1,660 m) with panoramic mountain views.",
+                        "Descent towards Agdz and discovery of the Draa Valley, the longest palm grove in Morocco.",
+                        "Photo stops in ancient fortified ksour and authentic mudbrick kasbahs.",
+                        "Continue to Zagora, traditional dinner and overnight stay in a riad or guesthouse."
+                    ]
+                },
+                {
+                    dayNumber: "02",
+                    dayTag: "Day Two",
+                    title: "Zagora – Tamegroute – M’hamid – Chegaga",
+                    icon: "fa-campground",
+                    steps: [
+                        "Breakfast at the riad, then drive along the Draa Valley to Tamegroute.",
+                        "Visit the historic Koranic library and traditional green glazed pottery workshops.",
+                        "Continue to M’hamid El Ghizlane, the last oasis before the vast Sahara desert.",
+                        "Departure by 4x4 on the desert track (60 km off-road) towards the great dunes of Chegaga.",
+                        "Camel ride at sunset over the 300m golden sand ridges.",
+                        "Magical evening around the campfire with nomadic music, drumming, and tea.",
+                        "Dinner and overnight stay in a nomad tented camp under the starry sky."
+                    ]
+                },
+                {
+                    dayNumber: "03",
+                    dayTag: "Day Three",
+                    title: "Chegaga – Lake Iriqui – Foum Zguid – Ouarzazate",
+                    icon: "fa-sun",
+                    steps: [
+                        "Early wake-up to admire the sunrise over the golden Sahara dunes.",
+                        "Delicious breakfast at the camp.",
+                        "Cross the wild desert expanses along the historic Paris-Dakar rally track.",
+                        "Pass through the dried salt flats of Lake Iriqui and the oasis town of Foum Zguid.",
+                        "Lunch on the way in Taznakht at the renowned Berber carpet weaving cooperative.",
+                        "Arrival in Ouarzazate (Hollywood of Africa) and end of the tour."
+                    ]
+                }
+            ],
+            included: [
+                "Hotel / Riad in Zagora (Dinner & Overnight)",
+                "Private transportation (A/C vehicle + 4x4 desert safari)",
+                "Desert camp ⛺️ with breakfast 🥞 and dinner 🍽️",
+                "Sunset camel trek across the dunes 🐪",
+                "Lunch on the way in Taznakht"
+            ],
+            notIncluded: [
+                "Lunch on Day 1",
+                "Drinks & personal expenses"
+            ]
+        },
+        "3": {
+            title: "Tour Agadir / Erg Chegaga",
+            duration: "4 Days / 3 Nights",
+            route: "Agadir ➔ Tata ➔ Foum Zguid ➔ Erg Chegaga ➔ M'hamid ➔ Agdz ➔ Taliouine ➔ Taroudant ➔ Agadir",
+            image: "images/tour-agadir.jpg",
+            pricing: [
+                { label: "Complete 4-Day Expedition", amount: "€700", period: "/ person", featured: true }
+            ],
+            itinerary: [
+                {
+                    dayNumber: "01",
+                    dayTag: "Day One",
+                    title: "Agadir – Tata (Off the Beaten Track)",
+                    icon: "fa-compass",
+                    steps: [
+                        "Breakfast at hotel and departure towards the remote and authentic Tata region.",
+                        "Excursion off the beaten path to explore the lush oasis of Akka and ancient desert settlements.",
+                        "Discover prehistoric rock engravings in Umm el-Alek, Tircht, and Ait Herbil.",
+                        "Scenic mountain picnic amidst the breathtaking rock formations of the Anti-Atlas.",
+                        "Arrival in Tata, traditional dinner and overnight stay in a charming hotel or desert bivouac."
+                    ]
+                },
+                {
+                    dayNumber: "02",
+                    dayTag: "Day Two",
+                    title: "Tata – Foum Zguid – Erg Chegaga Dunes",
+                    icon: "fa-mountain-sun",
+                    steps: [
+                        "Morning departure to reach the colossal, wild dunes of Erg Chegaga.",
+                        "Panoramic stops across Southern Moroccan landscapes before arriving in Foum Zguid for lunch.",
+                        "Cross the vast dry salt lake of Lake Iriqui and Paris-Dakar off-road tracks.",
+                        "Arrive at the towering 300m golden dunes of Erg Chegaga surrounded by profound silence.",
+                        "Sunset camel trek across the dune crests.",
+                        "Delicious traditional dinner and overnight stay in luxury tents or under starlit Sahara skies."
+                    ]
+                },
+                {
+                    dayNumber: "03",
+                    dayTag: "Day Three",
+                    title: "Erg Chegaga – M’hamid – Tamegroute – Draa Valley – Agdz",
+                    icon: "fa-campground",
+                    steps: [
+                        "Admire the breathtaking Saharan sunrise followed by breakfast at the bivouac.",
+                        "Visit the border oasis village of M’hamid El Ghizlane for a relaxing stroll.",
+                        "Continue to Tamegroute to explore the centuries-old Koranic library and green glazed pottery workshops.",
+                        "Scenic drive towards Zagora through the lush date palm oasis of the Draa Valley.",
+                        "Arrival in Agdz, dinner and overnight stay in an authentic kasbah-style hotel/riad."
+                    ]
+                },
+                {
+                    dayNumber: "04",
+                    dayTag: "Day Four",
+                    title: "Agdz – Taznakht – Taliouine – Taroudant – Agadir",
+                    icon: "fa-route",
+                    steps: [
+                        "Depart Agdz towards a traditional Berber village to visit a women's carpet weaving cooperative in Taznakht with lunch.",
+                        "Travel along the mythical Saffron Road to Taliouine and visit an authentic saffron cooperative.",
+                        "Scenic drive to historic Taroudant (Little Marrakech) to admire its ancient ramparts and narrow medina alleys.",
+                        "Return to Agadir in the evening. End of the tour."
+                    ]
+                }
+            ],
+            included: [
+                "Transport in a private air-conditioned vehicle with fuel & driver",
+                "Hotel in Tata (Dinner & Breakfast)",
+                "Luxury Desert Camp in Erg Chegaga (Dinner & Breakfast)",
+                "Hotel in Agdz (Dinner & Breakfast)",
+                "Sunset camel ride across the dunes 🐪",
+                "Visits to Saffron and Berber Carpet Cooperatives"
+            ],
+            notIncluded: [
+                "Lunches on the road",
+                "Drinks & personal extras"
+            ]
+        },
+        "4": {
+            title: "Foum Zguid – Erg Chegaga Desert Circuit",
+            duration: "3 Days / 2 Nights",
+            route: "Foum Zguid ➔ Lake Iriki ➔ Zaouiat Sidi Abdenabi ➔ Nomad School ➔ Erg Chegaga ➔ Foum Zguid",
+            image: "images/gallery-oasis.jpg",
+            pricing: [
+                { label: "Min 2 People", amount: "€260", period: "/ person", featured: false },
+                { label: "Min 4 People", amount: "€220", period: "/ person", featured: true }
+            ],
+            itinerary: [
+                {
+                    dayNumber: "01",
+                    dayTag: "Day One",
+                    title: "Foum Zguid – Zaouiat Sidi Abdenabi",
+                    icon: "fa-compass",
+                    steps: [
+                        "Departure by 4x4 in the afternoon from Foum Zguid.",
+                        "Cross the vast, dramatic dried salt plains of Lake Iriki towards an authentic desert oasis camp.",
+                        "Relax upon arrival, climb the highest dune to admire the spectacular Saharan sunset, and enjoy a camel ride.",
+                        "Delicious traditional dinner around the crackling campfire.",
+                        "Peaceful overnight stay under the star-filled desert sky in comfortable camp tents."
+                    ]
+                },
+                {
+                    dayNumber: "02",
+                    dayTag: "Day Two",
+                    title: "Zaouiat Sidi Abdenabi – Nomad School – Erg Chegaga",
+                    icon: "fa-graduation-cap",
+                    steps: [
+                        "Early morning sunrise viewing followed by a traditional nomadic breakfast.",
+                        "Visit the historic Zaouiat Sidi Abdenabi oasis and discover the authentic lifestyle of nomadic Sahara communities.",
+                        "Continue by 4x4 towards the majestic Erg Chegaga dunes, with a special visit to a local desert nomad school to learn how children receive education in the Sahara.",
+                        "Upon arrival at Erg Chegaga, enjoy a sunset camel ride across the 300m dune crests.",
+                        "Campfire dinner, live nomadic music & drumming, and world-class stargazing.",
+                        "Overnight stay in luxury desert tents."
+                    ]
+                },
+                {
+                    dayNumber: "03",
+                    dayTag: "Day Three",
+                    title: "Erg Chegaga – Lake Iriki – Foum Zguid",
+                    icon: "fa-sun",
+                    steps: [
+                        "Wake up early to witness the breathtaking desert sunrise over the dunes.",
+                        "Enjoy a peaceful morning walk through the dunes and observe wild camels roaming freely in their natural habitat.",
+                        "Freshly prepared breakfast at the camp.",
+                        "Return by 4x4 to Foum Zguid across the spectacular desert tracks and dry plains of Lake Iriki."
+                    ]
+                }
+            ],
+            included: [
+                "Accommodation in the desert camp (2 nights)",
+                "Full board (Breakfast 🥞, Lunch 🥗 and Dinner 🍽️)",
+                "4x4 desert transportation with experienced driver",
+                "Sunset camel ride across the dunes 🐪",
+                "Visit to Zaouiat Sidi Abdenabi & Nomad School"
+            ],
+            notIncluded: [
+                "Drinks & personal extras"
+            ]
+        },
+        "5": {
+            title: "Kasbah Om Hanch – Heritage & Erg Chegaga Gateway",
+            duration: "Cultural Heritage & Desert Excursion",
+            route: "Foum Zguid ➔ Kasbah Om Hanch ➔ Lake Iriki ➔ Erg Chegaga Dunes",
+            image: "images/kasbah-om-hanch.jpg",
+            pricing: [
+                { label: "Private Guided Experience", amount: "€180", period: "/ person", featured: true },
+                { label: "Combined with Sahara Camp", amount: "€290", period: "/ person", featured: false }
+            ],
+            itinerary: [
+                {
+                    dayNumber: "01",
+                    dayTag: "Cultural Morning",
+                    title: "Foum Zguid – Guided Tour of Kasbah Om Hanch",
+                    icon: "fa-landmark",
+                    steps: [
+                        "Meet your native certified local guide in Foum Zguid, the historic gateway connecting the Anti-Atlas and Sahara.",
+                        "Guided walking exploration of Kasbah Om Hanch, built with centuries-old traditional earthen adobe architecture.",
+                        "Walk through ancient shaded passages, historic fortress towers, and discover the everyday traditions of southern Moroccan communities.",
+                        "Hear fascinating untold stories of desert trade routes and nomadic heritage.",
+                        "Traditional mint tea break in the heart of the oasis."
+                    ]
+                },
+                {
+                    dayNumber: "02",
+                    dayTag: "Desert Safari",
+                    title: "4x4 Desert Excursion – Lake Iriki & Erg Chegaga Dunes",
+                    icon: "fa-compass",
+                    steps: [
+                        "Board your private 4x4 and head into the wild desert plains along the historic Paris-Dakar track.",
+                        "Traverse the vast dried salt flats of Lake Iriki with stops for surreal mirage photography.",
+                        "Reach the colossal 300m golden dunes of Erg Chegaga, one of Morocco’s most impressive desert sanctuaries.",
+                        "Sunset camel trek across the crest of the dunes and evening campfire dinner under starlit skies.",
+                        "Optional overnight in luxury nomad tented camp or scenic return to Foum Zguid."
+                    ]
+                }
+            ],
+            included: [
+                "Certified local guide for Kasbah Om Hanch walking tour",
+                "Private 4x4 transportation with driver & fuel",
+                "Traditional Moroccan mint tea & hospitality break",
+                "Lake Iriki dried lake crossing & photo stops",
+                "Sunset camel ride across Erg Chegaga dunes 🐪"
+            ],
+            notIncluded: [
+                "Personal expenses & gratuities",
+                "Drinks"
+            ]
+        }
+    };
+
+    const tourModal = document.getElementById('tour-modal');
+    const tourModalContent = document.getElementById('tour-modal-content');
+    const tourModalClose = document.getElementById('tour-modal-close');
+    const tourModalBackdrop = document.querySelector('.tour-modal-backdrop');
+
+    function openTour(tourId) {
+        const tour = toursData[tourId] || toursData["1"];
+        if (!tourModal || !tourModalContent) return;
+
+        let pricingHTML = tour.pricing.map(p => `
+            <div class="tour-price-box ${p.featured ? 'featured' : ''}">
+                <span>${p.label}</span>
+                <strong>${p.amount}</strong>
+                <small>${p.period}</small>
+            </div>
+        `).join('');
+
+        let itineraryHTML = tour.itinerary.map(day => `
+            <div class="tour-day-card">
+                <div class="tour-day-marker">
+                    <span class="tour-day-number">${day.dayNumber}</span>
+                    <span class="tour-day-tag">${day.dayTag}</span>
+                </div>
+                <div class="tour-day-content">
+                    <h4 class="tour-day-title"><i class="fas ${day.icon}"></i> ${day.title}</h4>
+                    <ul class="tour-day-steps">
+                        ${day.steps.map(step => `<li>${step}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `).join('');
+
+        let includedHTML = tour.included.map(item => `
+            <li><i class="fas fa-check-circle"></i> ${item}</li>
+        `).join('');
+
+        let notIncludedHTML = tour.notIncluded.map(item => `
+            <li><i class="fas fa-times-circle"></i> ${item}</li>
+        `).join('');
+
+        tourModalContent.innerHTML = `
+            <img src="${tour.image}" alt="${tour.title}" class="tour-modal-hero">
+            <div class="tour-modal-badges">
+                <span class="tour-duration-badge"><i class="fas fa-clock"></i> ${tour.duration}</span>
+                <span class="category-pill"><i class="fas fa-map-marker-alt"></i> Marrakech Departure</span>
+            </div>
+            <h2 class="tour-modal-title">${tour.title}</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 2rem;"><strong>Route:</strong> ${tour.route}</p>
+
+            <h4 style="font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gold); margin-bottom: 1rem;"><i class="fas fa-tags"></i> Tour Pricing</h4>
+            <div class="tour-modal-pricing-grid">
+                ${pricingHTML}
+            </div>
+
+            <h4 style="font-size: 1.2rem; color: var(--color-sand-light); margin-bottom: 1.5rem;"><i class="fas fa-route text-gold" style="margin-right: 0.4rem;"></i> Day-by-Day Itinerary</h4>
+            <div class="tour-itinerary-timeline">
+                ${itineraryHTML}
+            </div>
+
+            <div class="tour-inclusions-grid">
+                <div class="inclusion-box included">
+                    <h4 class="inclusion-title"><i class="fas fa-check-circle"></i> Included in the Tour</h4>
+                    <ul class="inclusion-list">
+                        ${includedHTML}
+                    </ul>
+                </div>
+                <div class="inclusion-box not-included">
+                    <h4 class="inclusion-title"><i class="fas fa-times-circle"></i> Not Included</h4>
+                    <ul class="inclusion-list">
+                        ${notIncludedHTML}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tour-modal-booking-cta">
+                <h4>Ready to Book this Tour?</h4>
+                <p>Chat directly with our local Berber team on WhatsApp for instant confirmation or custom inquiries.</p>
+                <a href="https://wa.me/212699374176?text=Hello!%20I%20want%20to%20book%20the%20'${encodeURIComponent(tour.title)}'%20(${encodeURIComponent(tour.duration)})." target="_blank" class="btn-primary btn-large">
+                    <i class="fab fa-whatsapp"></i> Book via WhatsApp Now
+                </a>
+            </div>
+        `;
+
+        tourModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeTourModal() {
+        if (tourModal) {
+            tourModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Attach tour modal open events
+    document.querySelectorAll('.open-tour-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tourId = btn.getAttribute('data-tour') || "1";
+            openTour(tourId);
+        });
+    });
+
+    if (tourModalClose) tourModalClose.addEventListener('click', closeTourModal);
+    if (tourModalBackdrop) tourModalBackdrop.addEventListener('click', closeTourModal);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && tourModal && tourModal.classList.contains('open')) {
+            closeTourModal();
+        }
+    });
+});
+
+

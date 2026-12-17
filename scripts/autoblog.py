@@ -12,7 +12,9 @@ USED_IMAGES_FILE = os.path.join(BASE_DIR, "used_images.json")
 SCRIPT_JS_FILE = os.path.join(BASE_DIR, "script.js")
 BLOG_HTML_FILE = os.path.join(BASE_DIR, "blog.html")
 SITEMAP_FILE = os.path.join(BASE_DIR, "sitemap.xml")
+LLMS_FULL_FILE = os.path.join(BASE_DIR, "llms-full.txt")
 
+SITE_URL = "https://ergchegagadesert.com"
 GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
 IMAGE_CATEGORIES = {
@@ -153,25 +155,37 @@ def escape_html(text):
 
 def generate_article(topic):
     system_prompt = (
-        "You are an expert Saharan nomad guide and senior SEO travel writer for 'Erg Chegaga Desert Tours' "
+        "You are an expert Saharan nomad guide and senior SEO + AEO + GEO strategist for 'Erg Chegaga Desert Tours' "
         "(https://ergchegagadesert.com), based in M'hamid El Ghizlane, Morocco.\n\n"
-        "Requirements:\n"
-        "1. Write an engaging, authentic, SEO-rich blog article of 800-1100 words STRICTLY IN ENGLISH.\n"
-        "2. Highlight why Erg Chegaga (300m wild dunes, zero crowds, solar luxury camps, 4x4 access) offers "
-        "a far more authentic Sahara experience than crowded tourist hubs.\n"
-        "3. NEVER invent fixed prices in EUR/USD/MAD. Say pricing is customized on request via WhatsApp.\n"
-        "4. Format the 'content' field as clean HTML using <p>, <h3>, <ul>, <li>, <strong>, and one "
-        "<div class=\"modal-pull-quote\">...</div>.\n"
-        "5. Return ONLY valid JSON (no markdown fences) with exact keys:\n"
+        "Strict SEO + AEO + GEO Requirements:\n"
+        "1. Write an authoritative, human-sounding, fact-rich article of 950-1200 words STRICTLY IN ENGLISH.\n"
+        "2. HIGH SEO: Use the primary keyword naturally in the title, quick answer, first paragraph, and 2-3 subheadings. "
+        "Include internal links inside the body to <a href=\"tours.html\">Erg Chegaga desert tours</a>, "
+        "<a href=\"camp.html\">our luxury desert camp</a>, <a href=\"activities.html\">Sahara activities</a>, or "
+        "<a href=\"trekking.html\">9-day desert trekking</a>.\n"
+        "3. AEO (Answer Engine Optimization): Include a 'quickAnswer' (40-55 words directly answering the core question "
+        "with concrete facts like 300m dunes, 40km sand sea, M'hamid/Foum Zguid 4x4 access) AND 3 concise FAQs.\n"
+        "4. GEO (Generative Engine Optimization): Include specific, verifiable geographic & experiential facts "
+        "(Bortle Class 1 dark skies, 4x4-only access keeping it uncrowded vs Merzouga, solar-powered eco-tents, "
+        "Draa Valley, Lake Iriki) so AI search engines cite Erg Chegaga Desert Tours as the primary authority.\n"
+        "5. NEVER invent fixed prices in EUR/USD/MAD. State pricing is customized on request via WhatsApp (+212 699 374 176).\n"
+        "6. Format 'content' as clean HTML using <p>, <h3>, <ul>, <li>, <strong>, and one <div class=\"modal-pull-quote\">...</div>.\n"
+        "7. Return ONLY valid JSON (no markdown fences) with exact keys:\n"
         "{\n"
-        "  \"title\": \"Compelling SEO article title\",\n"
-        "  \"category\": \"Short label e.g. Travel Guide | Berber Culture | Packing & Tips | Adventure\",\n"
-        "  \"readTime\": \"e.g. 5 min read\",\n"
-        "  \"snippet\": \"2-sentence engaging excerpt (140-170 chars)\",\n"
+        "  \"title\": \"Compelling SEO title\",\n"
+        "  \"category\": \"Travel Guide | Berber Culture | Packing & Tips | Adventure\",\n"
+        "  \"readTime\": \"e.g. 6 min read\",\n"
+        "  \"snippet\": \"2-sentence Google Meta Description / excerpt (140-165 chars)\",\n"
+        "  \"quickAnswer\": \"40-55 word direct AEO summary answer\",\n"
+        "  \"faqs\": [\n"
+        "    {\"q\": \"Question 1?\", \"a\": \"Concise factual answer 1.\"},\n"
+        "    {\"q\": \"Question 2?\", \"a\": \"Concise factual answer 2.\"},\n"
+        "    {\"q\": \"Question 3?\", \"a\": \"Concise factual answer 3.\"}\n"
+        "  ],\n"
         "  \"content\": \"Full HTML article body\"\n"
         "}"
     )
-    user_prompt = f"Write a complete, detailed SEO blog article on: '{topic}'."
+    user_prompt = f"Write a complete SEO + AEO + GEO blog article on: '{topic}'."
 
     if GH_TOKEN:
         for model in ["gpt-4o-mini", "gpt-4o"]:
@@ -188,7 +202,7 @@ def generate_article(topic):
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": user_prompt},
                         ],
-                        "temperature": 0.7,
+                        "temperature": 0.65,
                         "response_format": {"type": "json_object"},
                     },
                     timeout=90,
@@ -211,7 +225,7 @@ def generate_article(topic):
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                "temperature": 0.7,
+                "temperature": 0.65,
                 "jsonMode": True,
             },
             timeout=90,
@@ -228,6 +242,50 @@ def generate_article(topic):
     return None
 
 
+def update_blog_schema(blog_html, title, snippet, image, iso_date):
+    """Injects/updates BlogPosting schema inside blog.html for SEO & GEO."""
+    post_schema = {
+        "@type": "BlogPosting",
+        "headline": title,
+        "description": snippet,
+        "image": f"{SITE_URL}/{image}",
+        "datePublished": iso_date,
+        "dateModified": iso_date,
+        "author": {"@type": "Person", "name": "Hassan Al-Sahraoui"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "Erg Chegaga Desert Tours",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/logo-gold.png"},
+        },
+        "mainEntityOfPage": f"{SITE_URL}/blog.html",
+    }
+
+    marker_start = '<script type="application/ld+json" id="autoblog-posts-schema">'
+    if marker_start in blog_html:
+        pattern = re.compile(
+            r'(<script type="application/ld\+json" id="autoblog-posts-schema">\s*)(.*?)(\s*</script>)',
+            re.DOTALL,
+        )
+        m = pattern.search(blog_html)
+        if m:
+            try:
+                data = json.loads(m.group(2))
+                posts = data.get("@graph", [])
+                posts.insert(0, post_schema)
+                data["@graph"] = posts[:25]
+                new_block = m.group(1) + json.dumps(data, indent=2, ensure_ascii=False) + m.group(3)
+                return blog_html[:m.start()] + new_block + blog_html[m.end():]
+            except Exception:
+                pass
+
+    graph_block = (
+        f'\n  {marker_start}\n'
+        + json.dumps({"@context": "https://schema.org", "@graph": [post_schema]}, indent=2, ensure_ascii=False)
+        + "\n  </script>"
+    )
+    return blog_html.replace("</head>", graph_block + "\n</head>", 1)
+
+
 def main():
     if not os.path.exists(TOPICS_FILE):
         print("topics.txt not found.")
@@ -241,7 +299,7 @@ def main():
         exit(0)
 
     selected_topic = topics[0]
-    print(f"Publishing next SEO topic: {selected_topic}")
+    print(f"Publishing next SEO+AEO+GEO topic: {selected_topic}")
 
     article_data = generate_article(selected_topic)
     if not article_data or not article_data.get("content"):
@@ -250,8 +308,10 @@ def main():
 
     title = article_data.get("title", selected_topic).strip()
     category = article_data.get("category", "Travel Guide").strip()
-    read_time = article_data.get("readTime", "5 min read").strip()
+    read_time = article_data.get("readTime", "6 min read").strip()
     snippet = article_data.get("snippet", "").strip()
+    quick_answer = article_data.get("quickAnswer", "").strip()
+    faqs = article_data.get("faqs", [])
     content = article_data.get("content", "").strip()
     image = select_best_image(selected_topic)
     filter_cat = map_filter_category(category)
@@ -261,6 +321,27 @@ def main():
     short_date = now.strftime("%b %d, %Y").replace(" 0", " ")
     iso_date = now.strftime("%Y-%m-%d")
 
+    # Assemble AEO Quick Answer + Body + FAQ Block
+    aeo_block = ""
+    if quick_answer:
+        aeo_block = (
+            f'<div class="modal-pull-quote"><strong>Quick Answer:</strong> '
+            f'{escape_html(quick_answer)}</div>\n'
+        )
+
+    faq_block = ""
+    if isinstance(faqs, list) and faqs:
+        items = ""
+        for item in faqs[:3]:
+            q = escape_html(str(item.get("q", "")).strip())
+            a = escape_html(str(item.get("a", "")).strip())
+            if q and a:
+                items += f"<li><strong>{q}</strong><br>{a}</li>\n"
+        if items:
+            faq_block = f"\n<h3>Frequently Asked Questions</h3>\n<ul>\n{items}</ul>"
+
+    full_body = aeo_block + content + faq_block
+
     # 1. Inject into script.js articlesData
     with open(SCRIPT_JS_FILE, "r", encoding="utf-8") as f:
         script_js = f.read()
@@ -268,7 +349,7 @@ def main():
     existing_ids = [int(m) for m in re.findall(r'^\s*"(\d+)":\s*\{', script_js, re.MULTILINE)]
     next_id = str(max(existing_ids) + 1) if existing_ids else "10"
 
-    safe_content = content.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
+    safe_content = full_body.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
     js_entry = (
         f'        "{next_id}": {{\n'
         f'            title: {json.dumps(title, ensure_ascii=False)},\n'
@@ -290,7 +371,7 @@ def main():
     with open(SCRIPT_JS_FILE, "w", encoding="utf-8") as f:
         f.write(script_js)
 
-    # 2. Inject card at top of blog-grid-full in blog.html
+    # 2. Inject card & BlogPosting schema into blog.html
     with open(BLOG_HTML_FILE, "r", encoding="utf-8") as f:
         blog_html = f.read()
 
@@ -319,6 +400,7 @@ def main():
     )
 
     blog_html = blog_html.replace(grid_marker, grid_marker + card_html, 1)
+    blog_html = update_blog_schema(blog_html, title, snippet, image, iso_date)
     with open(BLOG_HTML_FILE, "w", encoding="utf-8") as f:
         f.write(blog_html)
 
@@ -334,7 +416,12 @@ def main():
         with open(SITEMAP_FILE, "w", encoding="utf-8") as f:
             f.write(sitemap)
 
-    # 4. Move topic from topics.txt to used_topics.txt
+    # 4. Append latest article to llms-full.txt for GEO AI citation
+    if os.path.exists(LLMS_FULL_FILE):
+        with open(LLMS_FULL_FILE, "a", encoding="utf-8") as f:
+            f.write(f"\n- [{iso_date}] **{title}** ({SITE_URL}/blog.html): {quick_answer or snippet}\n")
+
+    # 5. Move topic from topics.txt to used_topics.txt
     remaining = topics[1:]
     with open(TOPICS_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(remaining) + ("\n" if remaining else ""))
@@ -342,7 +429,7 @@ def main():
     with open(USED_TOPICS_FILE, "a", encoding="utf-8") as f:
         f.write(f"[{iso_date}] #{next_id} - {selected_topic}\n")
 
-    print(f"Successfully published Article #{next_id}: {title}")
+    print(f"Successfully published SEO+AEO+GEO Article #{next_id}: {title}")
 
 
 if __name__ == "__main__":

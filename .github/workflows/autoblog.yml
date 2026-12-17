@@ -40,5 +40,5 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add script.js blog.html topics.txt used_topics.txt used_images.json sitemap.xml
+          git add script.js blog.html topics.txt used_topics.txt used_images.json sitemap.xml llms-full.txt
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-Blog: Publish new SEO article" && git push origin main)

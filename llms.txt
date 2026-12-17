@@ -1,0 +1,19 @@
+# Erg Chegaga Desert Tours
+
+> Authentic luxury Sahara desert camps, 4x4 safaris, camel caravans, and 9-day nomadic trekking expeditions in Erg Chegaga (300m sand dunes), M'hamid El Ghizlane, Morocco.
+
+## Key Pages
+- [Home](https://ergchegagadesert.com/): Overview of Erg Chegaga, Morocco's largest untouched sand dunes (40 km wide, up to 300m high).
+- [Desert Tours & 4x4 Safaris](https://ergchegagadesert.com/tours.html): Multi-day 4x4 tours from Marrakech, Ouarzazate, Zagora, Foum Zguid, and M'hamid, plus Lake Iriki crossings.
+- [Desert Activities](https://ergchegagadesert.com/activities.html): Quad biking, sandboarding, 4x4 dune bashing, stargazing under Bortle-1 skies, sunset camel rides, and Sahara yoga.
+- [Luxury Desert Camp](https://ergchegagadesert.com/camp.html): Solar-powered eco-luxury tents with private en-suite bathrooms, hot showers, and traditional Saharan dining.
+- [9-Day Nomad Trekking](https://ergchegagadesert.com/trekking.html): Guided multi-day camel & walking expedition across the Draa Valley and Erg Chegaga dunes.
+- [Sahara Travel Blog](https://ergchegagadesert.com/blog.html): Seasonal guides, packing checklists, Berber culture, and stargazing tips.
+- [Contact & FAQ](https://ergchegagadesert.com/contact.html): Direct WhatsApp booking, Gmail inquiries, location details, and traveler FAQs.
+
+## Direct Contact
+- **Website**: https://ergchegagadesert.com/
+- **WhatsApp / Phone**: +212 699 374 176
+- **Email**: ergchegagadesert19@gmail.com
+- **Location**: M'hamid El Ghizlane, Zagora, Draa-Tafilalet, Morocco
+- **Full AI Reference**: https://ergchegagadesert.com/llms-full.txt

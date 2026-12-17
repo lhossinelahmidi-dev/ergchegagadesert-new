@@ -2,50 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Home Page -->
   <url>
-    <loc>https://ergchegaga.com/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <!-- Desert Tours Page -->
   <url>
-    <loc>https://ergchegaga.com/tours.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/tours.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <!-- Desert Activities Page -->
   <url>
-    <loc>https://ergchegaga.com/activities.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/activities.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <!-- Luxury Camp Page -->
   <url>
-    <loc>https://ergchegaga.com/camp.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/camp.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <!-- 9-Day Nomad Trekking Page -->
   <url>
-    <loc>https://ergchegaga.com/trekking.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/trekking.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <!-- Sahara Desert Blog -->
   <url>
-    <loc>https://ergchegaga.com/blog.html</loc>
-    <lastmod>2026-09-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://ergchegagadesert.com/blog.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <!-- Contact & FAQ Page -->
   <url>
-    <loc>https://ergchegaga.com/contact.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ergchegagadesert.com/contact.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

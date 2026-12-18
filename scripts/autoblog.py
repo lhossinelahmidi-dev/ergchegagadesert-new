@@ -156,6 +156,19 @@ def escape_html(text):
     )
 
 
+def parse_json_response(raw):
+    raw = raw.strip()
+    raw = re.sub(r"^```(?:json)?\s*", "", raw)
+    raw = re.sub(r"\s*```$", "", raw).strip()
+    try:
+        return json.loads(raw, strict=False)
+    except Exception:
+        m = re.search(r"\{.*\}", raw, re.DOTALL)
+        if m:
+            return json.loads(m.group(0), strict=False)
+        raise
+
+
 def generate_article(topic):
     system_prompt = (
         "You are an expert Saharan nomad guide and senior SEO + AEO + GEO strategist for 'Erg Chegaga Desert Tours' "
@@ -191,12 +204,19 @@ def generate_article(topic):
     user_prompt = f"Write a complete SEO + AEO + GEO blog article on: '{topic}'."
 
     if GH_TOKEN:
-        for model in ["gpt-4o-mini", "gpt-4o"]:
+        gh_endpoints = [
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4.1-mini"),
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o"),
+            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+        ]
+        for url, model in gh_endpoints:
             try:
                 resp = requests.post(
-                    "https://models.inference.ai.azure.com/chat/completions",
+                    url,
                     headers={
                         "Authorization": f"Bearer {GH_TOKEN}",
+                        "Accept": "application/vnd.github+json",
                         "Content-Type": "application/json",
                     },
                     json={
@@ -211,36 +231,35 @@ def generate_article(topic):
                     timeout=90,
                 )
                 if resp.status_code == 200:
-                    raw = resp.json()["choices"][0]["message"]["content"].strip()
+                    raw = resp.json()["choices"][0]["message"]["content"]
                     print(f"Generated with GitHub Models ({model})")
-                    return json.loads(raw)
-                print(f"GitHub Models ({model}) HTTP {resp.status_code}: {resp.text[:150]}")
+                    return parse_json_response(raw)
+                print(f"GitHub Models ({model}) HTTP {resp.status_code}: {resp.text[:180]}")
             except Exception as e:
                 print(f"GitHub Models ({model}) error: {e}")
 
-    try:
-        resp = requests.post(
-            "https://text.pollinations.ai/openai",
-            headers={"Content-Type": "application/json"},
-            json={
-                "model": "openai",
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                "temperature": 0.65,
-                "jsonMode": True,
-            },
-            timeout=90,
-        )
-        if resp.status_code == 200:
-            raw = resp.json()["choices"][0]["message"]["content"].strip()
-            raw = re.sub(r"^```(?:json)?\s*", "", raw)
-            raw = re.sub(r"\s*```$", "", raw).strip()
-            print("Generated with Pollinations AI")
-            return json.loads(raw)
-    except Exception as e:
-        print(f"Pollinations AI error: {e}")
+    for model in ["openai-fast", "openai"]:
+        try:
+            resp = requests.post(
+                "https://text.pollinations.ai/openai",
+                headers={"Content-Type": "application/json"},
+                json={
+                    "model": model,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                    "temperature": 0.65,
+                },
+                timeout=90,
+            )
+            if resp.status_code == 200:
+                raw = resp.json()["choices"][0]["message"]["content"]
+                print(f"Generated with Pollinations AI ({model})")
+                return parse_json_response(raw)
+            print(f"Pollinations ({model}) HTTP {resp.status_code}: {resp.text[:180]}")
+        except Exception as e:
+            print(f"Pollinations ({model}) error: {e}")
 
     return None
 

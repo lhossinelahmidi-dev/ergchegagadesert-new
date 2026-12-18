@@ -205,9 +205,29 @@ def generate_article(topic):
     )
     user_prompt = f"Write a complete SEO + AEO + GEO blog article on: '{topic}'."
 
-    # 1. Google Gemini API (Free Tier - recommended)
+    # 1. Google Gemini API (Free Tier - auto-discovers active models too)
     if GEMINI_API_KEY:
-        for gem_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]:
+        gem_models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.0-flash", "gemini-2.5-flash"]
+        try:
+            m_res = requests.get(
+                f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}",
+                timeout=20,
+            )
+            if m_res.status_code == 200:
+                discovered = [
+                    m["name"].replace("models/", "")
+                    for m in m_res.json().get("models", [])
+                    if "generateContent" in m.get("supportedGenerationMethods", [])
+                    and "gemini" in m.get("name", "").lower()
+                    and "embedding" not in m.get("name", "").lower()
+                ]
+                for dm in discovered:
+                    if dm not in gem_models:
+                        gem_models.insert(0, dm) if "flash" in dm else gem_models.append(dm)
+        except Exception as e:
+            print(f"Gemini model discovery note: {e}")
+
+        for gem_model in gem_models[:6]:
             try:
                 resp = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent?key={GEMINI_API_KEY}",
@@ -229,9 +249,25 @@ def generate_article(topic):
             except Exception as e:
                 print(f"Gemini ({gem_model}) error: {e}")
 
-    # 2. Groq API (Free Tier)
+    # 2. Groq API (Free Tier - auto-discovers active models)
     if GROQ_API_KEY:
-        for groq_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+        groq_models = []
+        try:
+            gm_res = requests.get(
+                "https://api.groq.com/openai/v1/models",
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+                timeout=20,
+            )
+            if gm_res.status_code == 200:
+                groq_models = [
+                    m["id"]
+                    for m in gm_res.json().get("data", [])
+                    if not any(x in m["id"].lower() for x in ["whisper", "guard", "tts", "playai"])
+                ]
+        except Exception as e:
+            print(f"Groq model discovery note: {e}")
+
+        for groq_model in groq_models[:5]:
             try:
                 resp = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",

@@ -15,6 +15,8 @@ SITEMAP_FILE = os.path.join(BASE_DIR, "sitemap.xml")
 LLMS_FULL_FILE = os.path.join(BASE_DIR, "llms-full.txt")
 
 SITE_URL = "https://ergchegagadesert.com"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
 IMAGE_CATEGORIES = {
@@ -202,6 +204,61 @@ def generate_article(topic):
         "}"
     )
     user_prompt = f"Write a complete SEO + AEO + GEO blog article on: '{topic}'."
+
+    # 1. Google Gemini API (Free Tier - recommended)
+    if GEMINI_API_KEY:
+        for gem_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]:
+            try:
+                resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent?key={GEMINI_API_KEY}",
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": [{"text": system_prompt + "\n\n" + user_prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.65,
+                            "responseMimeType": "application/json",
+                        },
+                    },
+                    timeout=90,
+                )
+                if resp.status_code == 200:
+                    raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    print(f"Generated with Gemini ({gem_model})")
+                    return parse_json_response(raw)
+                print(f"Gemini ({gem_model}) HTTP {resp.status_code}: {resp.text[:180]}")
+            except Exception as e:
+                print(f"Gemini ({gem_model}) error: {e}")
+
+    # 2. Groq API (Free Tier)
+    if GROQ_API_KEY:
+        for groq_model in ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+            try:
+                resp = requests.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {GROQ_API_KEY}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": groq_model,
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                        "temperature": 0.65,
+                        "response_format": {"type": "json_object"},
+                    },
+                    timeout=90,
+                )
+                if resp.status_code == 200:
+                    raw = resp.json()["choices"][0]["message"]["content"]
+                    print(f"Generated with Groq ({groq_model})")
+                    return parse_json_response(raw)
+                print(f"Groq ({groq_model}) HTTP {resp.status_code}: {resp.text[:180]}")
+            except Exception as e:
+                print(f"Groq ({groq_model}) error: {e}")
+
+    # 3. GitHub Models API
 
     if GH_TOKEN:
         gh_endpoints = [

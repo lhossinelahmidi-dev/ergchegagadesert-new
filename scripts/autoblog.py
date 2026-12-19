@@ -21,12 +21,21 @@ GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
 IMAGE_CATEGORIES = {
     "camel": [
+        "images/erg-chegaga-update-04.jpeg",
+        "images/erg-chegaga-update-05.jpeg",
+        "images/erg-chegaga-update-17.jpeg",
+        "images/erg-chegaga-update-29.jpeg",
         "images/trek-caravan-dunes.jpg",
         "images/hero-caravan-sunset.jpg",
         "images/activity-camel.jpg",
         "images/hero-caravan.jpg",
     ],
     "camp": [
+        "images/erg-chegaga-update-26.jpeg",
+        "images/erg-chegaga-update-25.jpeg",
+        "images/erg-chegaga-update-06.jpeg",
+        "images/erg-chegaga-update-17.jpeg",
+        "images/erg-chegaga-update-04.jpeg",
         "images/camp-luxury.jpg",
         "images/camp-panoramic.jpg",
         "images/camp-tents.jpg",
@@ -39,12 +48,19 @@ IMAGE_CATEGORIES = {
         "images/activity-quad.jpg",
     ],
     "safari": [
+        "images/erg-chegaga-update-16.jpeg",
+        "images/erg-chegaga-update-15.jpeg",
+        "images/erg-chegaga-update-11.jpeg",
+        "images/erg-chegaga-update-10.jpeg",
+        "images/erg-chegaga-update-02.jpeg",
         "images/activity-4x4.jpg",
         "images/tour-lake-iriqui.jpg",
         "images/tour-foum-zguid.jpg",
         "images/tour-jbel-bani.jpg",
     ],
     "stars": [
+        "images/erg-chegaga-update-06.jpeg",
+        "images/erg-chegaga-update-07.jpeg",
         "images/stargazing-night.jpg",
         "images/hero-milkyway.jpg",
         "images/hero-stars.jpg",
@@ -52,22 +68,32 @@ IMAGE_CATEGORIES = {
         "images/camp-night.jpg",
     ],
     "sandboard": [
+        "images/erg-chegaga-update-21.jpeg",
+        "images/erg-chegaga-update-23.jpeg",
         "images/sandboarding-dunes.jpg",
         "images/activity-sandboard.jpg",
     ],
     "culture": [
+        "images/erg-chegaga-update-06.jpeg",
+        "images/erg-chegaga-update-19.jpeg",
+        "images/erg-chegaga-update-28.jpeg",
+        "images/erg-chegaga-update-13.jpeg",
         "images/blog-tea.jpg",
         "images/activity-campfire.jpg",
         "images/trek-campfire-night.jpg",
         "images/slider-tajine-feast.jpg",
     ],
     "marrakech": [
+        "images/erg-chegaga-update-09.jpeg",
+        "images/erg-chegaga-update-15.jpeg",
         "images/tour-ait-ben-haddou-clean.jpg",
         "images/tour-ouarzazate.jpg",
         "images/kasbah-om-hanch.jpg",
         "images/tour-agadir.jpg",
     ],
     "yoga": [
+        "images/erg-chegaga-update-08.jpeg",
+        "images/erg-chegaga-update-22.jpeg",
         "images/activity-yoga.jpg",
         "images/yoga-meditation.jpg",
         "images/yoga-sunset-carpets.jpg",
@@ -131,11 +157,40 @@ def select_best_image(topic):
         candidates = IMAGE_CATEGORIES["general"]
 
     used_images = load_used_images()
-    available = [img for img in candidates if img not in used_images[-10:]] or candidates
-    chosen = random.choice(available)
+    # Prioritize user's newly uploaded photos (erg-chegaga-update-* or new images/)
+    fresh_candidates = [img for img in candidates if "erg-chegaga-update-" in img and img not in used_images[-12:]]
+    if fresh_candidates:
+        chosen = random.choice(fresh_candidates)
+    else:
+        available = [img for img in candidates if img not in used_images[-10:]] or candidates
+        chosen = random.choice(available)
     used_images.append(chosen)
     save_used_images(used_images)
     return chosen
+
+
+def select_video_block(topic):
+    """Optionally embeds a real Erg Chegaga MP4 video inside relevant blog articles."""
+    images_dir = os.path.join(BASE_DIR, "images")
+    if not os.path.isdir(images_dir):
+        return ""
+    videos = sorted(
+        f"images/{f}" for f in os.listdir(images_dir)
+        if f.lower().endswith(".mp4")
+    )
+    if not videos:
+        return ""
+    # Include video on adventure/camp/safari/camel/culture topics (~50% of posts)
+    t = topic.lower()
+    if not any(k in t for k in ["camp", "4x4", "safari", "camel", "dune", "sandboard", "trek", "star", "christmas"]):
+        return ""
+    chosen_video = random.choice(videos)
+    return (
+        f'\n<div style="margin:22px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(244,196,101,0.28);background:#0c0a09;">'
+        f'<video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;">'
+        f'<source src="{chosen_video}" type="video/mp4">'
+        f'</video></div>\n'
+    )
 
 
 def map_filter_category(tag):
@@ -476,7 +531,7 @@ def main():
         if items:
             faq_block = f"\n<h3>Frequently Asked Questions</h3>\n<ul>\n{items}</ul>"
 
-    full_body = aeo_block + content + faq_block
+    full_body = aeo_block + content + select_video_block(selected_topic) + faq_block
 
     # 1. Inject into script.js articlesData
     with open(SCRIPT_JS_FILE, "r", encoding="utf-8") as f:

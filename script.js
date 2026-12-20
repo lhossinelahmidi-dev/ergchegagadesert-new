@@ -391,6 +391,50 @@ document.addEventListener('DOMContentLoaded', () => {
     // 12. Blog System & Article Reader Modal
     // =========================================================================
     const articlesData = {
+        "11": {
+            title: "3-Day Marrakech to Erg Chegaga 4x4 Desert Safari: Complete Itinerary",
+            category: "Travel Guide | Berber Culture | Packing & Tips | Adventure",
+            date: "December 20, 2026",
+            readTime: "7 min read",
+            image: "images/erg-chegaga-update-10.jpeg",
+            author: "Hassan Al-Sahraoui (Lead Desert Guide)",
+            content: `
+<div class="modal-pull-quote"><strong>Quick Answer:</strong> The 3-Day Marrakech to Erg Chegaga 4x4 Desert Safari covers a 300‑meter high dune field spanning 40 km of pristine sand, accessed via 4x4‑only tracks from M'hamid or Foum Zguid. Expect Bortle Class 1 dark skies, solar‑powered eco‑tents, and a guided trek through the Draa Valley and Lake Iriki.</div>
+<p>Embarking on a <strong>3-Day Marrakech to Erg Chegaga 4x4 Desert Safari</strong> promises an unforgettable blend of rugged adventure, Berber hospitality, and celestial wonder. From the bustling medina of Marrakech to the untouched dunes of Erg Chegaga, this itinerary is meticulously crafted for travelers seeking authentic Sahara experiences while enjoying the comfort of our <a href="camp.html">luxury desert camp</a> and expertly guided <a href="activities.html">Sahara activities</a>.</p>
+<h3>Day 1 – Marrakech to M'hamid: The Gateway to the Sahara</h3>
+<p>Early morning departure from Marrakech sets the tone for a scenic 8‑hour drive through the High Atlas Mountains. After crossing the historic Tizi n'Tichka pass, you’ll descend into the Draa Valley, a UNESCO‑protected landscape dotted with ancient kasbahs and date palms. A brief stop at <strong>Lake Iriki</strong> offers a perfect photo opportunity of the shimmering oasis framed by rugged cliffs.</p>
+<ul>
+  <li>Distance: ~460 km</li>
+  <li>Key sights: Tizi n'Tichka, Draa Valley, Lake Iriki</li>
+  <li>Lunch: Traditional Berber tagine at a local guesthouse</li>
+</ul>
+<p>Arriving in M'hamid by late afternoon, you’ll meet your 4x4 guide and receive a safety briefing. The town serves as the launchpad for the desert crossing, with its market offering fresh dates, almonds, and mint tea. Overnight at a comfortable guesthouse prepares you for the night‑time desert drive.</p>
+<h3>Day 2 – 4x4 Into Erg Chegaga: From Red Sand to Golden Horizons</h3>
+<p>The sunrise over the Draa Valley is a prelude to the day’s main event: a thrilling 4x4 journey into Erg Chegaga. The route is <strong>4x4‑only access</strong>, keeping the dunes uncrowded compared to the popular Merzouga area. Your driver navigates the sandy tracks, crossing dunes that rise up to 300 m and stretch across a 40 km sand sea.</p>
+<p>Mid‑morning, you’ll arrive at <a href="tours.html">Erg Chegaga desert tours</a> base camp, where solar‑powered eco‑tents await. These tents are built from locally sourced materials, equipped with LED lighting, and designed for minimal environmental impact.</p>
+<div class="modal-pull-quote">"The silence here is profound; the only sound is the wind shaping the dunes, and at night the sky reveals a Bortle Class 1 canvas of stars." – Senior Guide, Erg Chegaga</div>
+<p>After settling in, enjoy a guided walk across the dunes, learning about the desert’s geology and the nomadic Berber traditions that have thrived here for centuries. Return to camp for a hearty dinner of grilled lamb, couscous, and fresh fruit, followed by a storytelling session around a low‑smoke fire.</p>
+<h3>Day 3 – Sunrise, Sandboarding, and Return to Marrakech</h3>
+<p>Rise before dawn to witness the Sahara’s most magical spectacle: sunrise over the undulating dunes, painting the sand in hues of pink and orange. This moment is a favorite among photographers seeking the perfect Bortle Class 1 night sky transition.</p>
+<ul>
+  <li>Optional activities: sandboarding, camel trek, or a short <a href="trekking.html">9-day desert trekking</a> preview</li>
+  <li>Breakfast: Mint tea, fresh Moroccan pastries, and dates</li>
+</ul>
+<p>After breakfast, a brief 4x4 ride brings you back to M'hamid, where you’ll board a comfortable minibus for the return journey to Marrakech. Expect arrival in the early evening, giving you time to reflect on the desert’s serenity over a final cup of mint tea.</p>
+<h3>Why Choose Erg Chegaga Over Other Sahara Destinations?</h3>
+<p>Erg Chegaga offers a truly pristine desert experience. Its <strong>4x4‑only access</strong> ensures low visitor density, allowing you to explore vast dunes without the crowds found at Merzouga. The region boasts <strong>Bortle Class 1 dark skies</strong>, making it a premier spot for stargazing and astrophotography. Moreover, our commitment to sustainability shines through solar‑powered eco‑tents and partnerships with local Berber families, supporting the community while preserving the environment.</p>
+<p>Whether you’re a seasoned adventurer or a first‑time desert traveler, this <strong>3-Day Marrakech to Erg Chegaga 4x4 Desert Safari</strong> delivers an immersive blend of natural beauty, cultural depth, and modern comfort. Ready to embark? Contact us via WhatsApp at +212 699 374 176 for a customized quote and to secure your spot.</p>
+<div style="margin:22px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(244,196,101,0.28);background:#0c0a09;"><video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;"><source src="images/erg-chegaga-video-02.mp4" type="video/mp4"></video></div>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+<li><strong>How difficult is the 4x4 drive to Erg Chegaga?</strong><br>The 4x4 route is moderate, requiring a vehicle with high clearance; experienced drivers handle the sandy tracks in 2–3 hours from M'hamid.</li>
+<li><strong>What should I pack for a 3‑day desert safari?</strong><br>Pack lightweight, breathable clothing, sun protection, a reusable water bottle, sturdy boots, a headlamp, and a warm jacket for night‑time Bortle Class 1 stargazing.</li>
+<li><strong>Are meals included during the desert trek?</strong><br>All meals are prepared by our chefs at the luxury desert camp, featuring locally sourced tagine, fresh dates, and herbal mint tea.</li>
+</ul>
+            `
+        },
+
         "10": {
             title: "Celebrating Christmas and New Year Under the Stars at Erg Chegaga",
             category: "Travel Guide",

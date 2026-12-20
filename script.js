@@ -310,16 +310,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // 9. WhatsApp Button
+    // 9. WhatsApp Button (always fixed & visible)
     const whatsappBtn = document.getElementById('whatsapp-float');
     if (whatsappBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                whatsappBtn.classList.add('visible');
-            } else {
-                whatsappBtn.classList.remove('visible');
-            }
-        }, { passive: true });
+        whatsappBtn.classList.add('visible');
     }
 
     // 10. Form Handling - Direct WhatsApp Redirect

@@ -1,0 +1,10 @@
+.git
+.github
+scripts
+requirements.txt
+topics.txt
+used_topics.txt
+used_images.json
+wrangler.jsonc
+.gitignore
+.assetsignore

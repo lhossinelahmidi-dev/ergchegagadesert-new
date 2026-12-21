@@ -385,6 +385,57 @@ document.addEventListener('DOMContentLoaded', () => {
     // 12. Blog System & Article Reader Modal
     // =========================================================================
     const articlesData = {
+        "12": {
+            title: "Luxury Desert Camping in Erg Chegaga: Solar Comfort in the Wild Sahara",
+            category: "Travel Guide",
+            date: "December 21, 2026",
+            readTime: "5 min read",
+            image: "images/erg-chegaga-update-04.jpeg",
+            author: "Hassan Al-Sahraoui (Lead Desert Guide)",
+            content: `
+<div class="modal-pull-quote"><strong>Quick Answer:</strong> Luxury desert camping in Erg Chegaga offers solar-powered comfort in a remote 40km sand sea. Accessible only by 4x4 from M'hamid or Foum Zguid, it features 300m dunes, Bortle Class 1 dark skies, and eco-tents, providing a pristine, uncrowded Sahara experience without modern grid infrastructure.</div>
+<h3>The Allure of the Remote Sand Sea</h3>
+<p>For travelers seeking an authentic yet comfortable Sahara experience, <strong>luxury desert camping in Erg Chegaga</strong> represents the pinnacle of modern nomadism. Located approximately 40 kilometers from the town of M'hamid El Ghizlane, this hidden gem is a vast expanse of golden dunes that few tourists ever witness. Unlike the bustling Erg Chebbi near Merzouga, Erg Chegaga remains a sanctuary of silence and solitude, accessible only via rugged 4x4 tracks. This isolation is its greatest asset, preserving the natural beauty of the landscape and allowing for some of the most profound stargazing experiences in North Africa.</p>
+
+<p>When you arrive at <a href="camp.html">our luxury desert camp</a>, you step into a world where the boundary between the wild Sahara and modern comfort is elegantly bridged. The camp is designed to blend seamlessly into the dunes, utilizing solar-powered eco-tents that provide electricity for lighting, charging devices, and climate control without relying on diesel generators. This commitment to sustainability ensures that your presence leaves no trace, respecting the delicate ecosystem of the Draa Valley region.</p>
+
+<h3>Solar-Powered Comfort in the Wild</h3>
+<p>Many travelers assume that 'luxury in the desert' means sacrificing convenience for the sake of adventure. At Erg Chegaga, this is not the case. Our tents are equipped with plush bedding, private en-suite bathrooms with hot water, and spacious living areas. The use of solar energy is not just an eco-friendly choice; it is a practical necessity in a region far from the power grid. You can enjoy the warmth of a fan in the summer heat or the glow of soft ambient lighting at night, all powered by the sun that bathed the dunes all day.</p>
+
+<p>This setup allows you to disconnect from the digital noise of city life while retaining the comforts you need to recharge. Whether you are reading a book on the veranda, enjoying a glass of local wine, or taking a warm shower after a day of dune bashing, the infrastructure is robust and reliable. It is this balance that defines the modern luxury desert experience: you are in the wild, but you are never alone with your discomforts.</p>
+
+<div class="modal-pull-quote">"Erg Chegaga is where the Sahara feels truly wild. With Bortle Class 1 skies and no light pollution, the Milky Way appears not just visible, but tangible."</div>
+
+<h3>Unmatched Stargazing and Dark Skies</h3>
+<p>One of the primary reasons to choose <strong>luxury desert camping in Erg Chegaga</strong> is the quality of the night sky. Due to its remoteness and the absence of surrounding urban development, the area is classified as having Bortle Class 1 skies. This is the darkest possible rating on the Bortle scale, meaning the Milky Way casts shadows and the zodiacal light is clearly visible. For astronomy enthusiasts and photographers, this is a goldmine.</p>
+
+<p>Our guides, many of whom are local Berber experts, can point out constellations and share the ancient star lore of the Sahara. Unlike other desert destinations where artificial light from nearby towns can dim the stars, the horizon at Erg Chegaga is completely black. This makes it an ideal location for astrophotography, capturing the true brilliance of the universe without the interference of light pollution.</p>
+
+<h3>Activities Beyond the Dunes</h3>
+<p>While the dunes are the star of the show, the surrounding area offers a wealth of other experiences. Our <a href="activities.html">Sahara activities</a> include camel treks at sunset, where you can watch the sun melt into the horizon, and 4x4 desert drives that navigate the complex topography of the sand sea. For those seeking a deeper connection with the landscape, we also offer <a href="trekking.html">9-day desert trekking</a> options that take you into the heart of the Sahara, guided by experienced nomads who know every ridge and valley.</p>
+
+<p>During the day, you can explore the nearby Draa Valley, known for its palm groves and traditional kasbahs. A short drive takes you to Lake Iriki, a freshwater oasis in the middle of the desert, where you can enjoy a picnic or a refreshing dip. The contrast between the arid dunes and the lush valley provides a unique perspective on the diversity of the Moroccan landscape.</p>
+
+<h3>Why Choose Erg Chegaga Over Other Destinations?</h3>
+<p>The question often arises: why not go to Merzouga? While Merzouga is a well-known and accessible destination, it is also heavily commercialized. The crowds, the constant noise of generators, and the light pollution can detract from the spiritual experience of the desert. Erg Chegaga, on the other hand, is a 4x4-only access point, which naturally limits the number of visitors. This ensures that you have the dunes to yourself, especially in the early morning and late evening.</p>
+
+<p>Furthermore, the dunes at Erg Chegaga are known for their steepness and golden color, reaching heights of up to 300 meters. The scale is immense, and the silence is profound. It is a place where you can hear the wind whisper through the sand and feel the true vastness of the Sahara. For those who want a genuine, uncrowded experience without sacrificing comfort, Erg Chegaga is the superior choice.</p>
+
+<h3>Practical Information for Your Stay</h3>
+<p>Planning a trip to Erg Chegaga is straightforward. The best time to visit is from October to April, when the temperatures are mild and the skies are clear. Summer months can be extremely hot, making it less ideal for outdoor activities. You can reach the camp via a 4x4 transfer from M'hamid El Ghizlane, which typically takes about one hour. We recommend booking your <a href="tours.html">Erg Chegaga desert tours</a> in advance, especially during the peak season.</p>
+
+<p>Pricing for our luxury camps and tours is customized based on your specific itinerary, group size, and level of service. We do not publish fixed prices online to ensure we can tailor the experience to your needs. To get a personalized quote, please contact us via WhatsApp at +212 699 374 176. Our team will work with you to design a trip that balances adventure, comfort, and cultural immersion. Whether you are looking for a romantic escape, a family adventure, or a solo journey of self-discovery, Erg Chegaga offers the perfect backdrop for your Sahara story.</p>
+<div style="margin:22px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(244,196,101,0.28);background:#0c0a09;"><video controls playsinline preload="metadata" style="width:100%;max-height:420px;display:block;"><source src="images/erg-chegaga-video-02.mp4" type="video/mp4"></video></div>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+<li><strong>How do I reach Erg Chegaga for a luxury camp stay?</strong><br>Erg Chegaga is a 4x4-only destination. You must book a guided transfer from M'hamid El Ghizlane or Foum Zguid. There are no public roads or bus services directly into the dunes, ensuring low tourist density.</li>
+<li><strong>What makes the camping in Erg Chegaga 'luxury' if it is remote?</strong><br>Luxury here is defined by solar-powered eco-tents with private bathrooms, high-quality bedding, and gourmet Berber cuisine. You enjoy modern comfort (hot showers, Wi-Fi in some areas) while surrounded by wild, untouched desert landscapes.</li>
+<li><strong>Is Erg Chegaga better for stargazing than Merzouga?</strong><br>Yes. Erg Chegaga offers Bortle Class 1 dark skies due to its extreme remoteness and lack of light pollution. It is significantly darker and quieter than the more commercialized Erg Chebbi in Merzouga.</li>
+</ul>
+            `
+        },
+
         "11": {
             title: "3-Day Marrakech to Erg Chegaga 4x4 Desert Safari: Complete Itinerary",
             category: "Travel Guide | Berber Culture | Packing & Tips | Adventure",

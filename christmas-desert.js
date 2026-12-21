@@ -34,6 +34,15 @@
     lights.appendChild(strand);
     document.body.appendChild(lights);
 
+    function syncTopOffset() {
+      var barHeight = topBar.offsetHeight || 46;
+      var header = document.getElementById('main-header');
+      if (header) header.style.setProperty('top', barHeight + 'px', 'important');
+      lights.style.top = Math.max(0, barHeight - 2) + 'px';
+    }
+    syncTopOffset();
+    window.addEventListener('resize', syncTopOffset);
+
     // 3. Hanging Desert-Christmas Ornaments (left & right sides)
     var ornamentsWrap = document.createElement('div');
     ornamentsWrap.id = 'xmas-ornaments';

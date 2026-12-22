@@ -42,6 +42,13 @@
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- What People Say / Reviews Page -->
+  <url>
+    <loc>https://ergchegagadesert.com/reviews.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <!-- Contact & FAQ Page -->
   <url>
     <loc>https://ergchegagadesert.com/contact.html</loc>

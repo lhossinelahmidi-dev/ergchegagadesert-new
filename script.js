@@ -316,6 +316,71 @@ document.addEventListener('DOMContentLoaded', () => {
         whatsappBtn.classList.add('visible');
     }
 
+    // 9b. Home 4-Review Interactive Slider
+    const reviewsTrack = document.getElementById('reviews-slider-track');
+    if (reviewsTrack) {
+        const slides = reviewsTrack.querySelectorAll('.testimonial-card');
+        const prevBtn = document.getElementById('reviews-prev-btn');
+        const nextBtn = document.getElementById('reviews-next-btn');
+        const dotsWrap = document.getElementById('reviews-slider-dots');
+        let revIndex = 0;
+        let revTimer = null;
+
+        function getPerView() {
+            return window.innerWidth <= 768 ? 1 : 2;
+        }
+
+        function getMaxIndex() {
+            return Math.max(0, slides.length - getPerView());
+        }
+
+        function renderDots() {
+            if (!dotsWrap) return;
+            const maxIdx = getMaxIndex();
+            dotsWrap.innerHTML = '';
+            for (let i = 0; i <= maxIdx; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'reviews-slider-dot' + (i === revIndex ? ' active' : '');
+                dot.setAttribute('aria-label', 'Review slide ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    revIndex = i;
+                    updateSlider();
+                    restartAuto();
+                });
+                dotsWrap.appendChild(dot);
+            }
+        }
+
+        function updateSlider() {
+            const maxIdx = getMaxIndex();
+            if (revIndex > maxIdx) revIndex = 0;
+            if (revIndex < 0) revIndex = maxIdx;
+            const cardWidth = slides[0] ? slides[0].offsetWidth + 24 : 0;
+            reviewsTrack.style.transform = `translateX(-${revIndex * cardWidth}px)`;
+            if (dotsWrap) {
+                dotsWrap.querySelectorAll('.reviews-slider-dot').forEach((d, idx) => {
+                    d.classList.toggle('active', idx === revIndex);
+                });
+            }
+        }
+
+        function restartAuto() {
+            if (revTimer) clearInterval(revTimer);
+            revTimer = setInterval(() => {
+                revIndex = revIndex >= getMaxIndex() ? 0 : revIndex + 1;
+                updateSlider();
+            }, 5000);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { revIndex--; updateSlider(); restartAuto(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { revIndex++; updateSlider(); restartAuto(); });
+        window.addEventListener('resize', () => { renderDots(); updateSlider(); });
+
+        renderDots();
+        updateSlider();
+        restartAuto();
+    }
+
     // 10. Form Handling - Direct WhatsApp Redirect
     const contactForm = document.getElementById('contact-form');
     const formSuccess = document.getElementById('form-success');

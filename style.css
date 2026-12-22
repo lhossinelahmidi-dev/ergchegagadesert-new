@@ -2450,6 +2450,82 @@ p {
   transition: all var(--transition-normal);
 }
 
+/* Home 4-Review Slider */
+.reviews-slider-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 2px 14px;
+}
+
+.reviews-slider-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.reviews-slider-track .testimonial-card {
+  flex: 0 0 calc(50% - 12px);
+  min-width: calc(50% - 12px);
+  box-sizing: border-box;
+}
+
+.reviews-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.reviews-slider-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  background: rgba(212, 168, 83, 0.12);
+  color: #d4a853;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.reviews-slider-btn:hover {
+  background: #d4a853;
+  color: #14110f;
+}
+
+.reviews-slider-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.reviews-slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(212, 168, 83, 0.3);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.reviews-slider-dot.active {
+  background: #d4a853;
+  width: 26px;
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .reviews-slider-track .testimonial-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+  }
+}
+
 .whatsapp-float.visible {
   transform: scale(1);
 }

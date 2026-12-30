@@ -2519,6 +2519,37 @@ p {
   border-radius: 999px;
 }
 
+/* Language Switcher (EN | FR) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.lang-switch a {
+  color: #d4c9bc;
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.lang-switch a.active {
+  background: linear-gradient(135deg, #d4a853, #f4c465);
+  color: #14110f;
+}
+
+.lang-switch a:hover:not(.active) {
+  color: #f4c465;
+}
+
 @media (max-width: 768px) {
   .reviews-slider-track .testimonial-card {
     flex: 0 0 100%;

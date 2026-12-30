@@ -10,6 +10,7 @@
 - [9-Day Nomad Trekking](https://ergchegagadesert.com/trekking.html): Guided multi-day camel & walking expedition across the Draa Valley and Erg Chegaga dunes.
 - [Sahara Travel Blog](https://ergchegagadesert.com/blog.html): Seasonal guides, packing checklists, Berber culture, and stargazing tips.
 - [What People Say (Reviews)](https://ergchegagadesert.com/reviews.html): Verified 5.0-star Google Maps traveler reviews (41+ reviews).
+- [French Version (Version Française)](https://ergchegagadesert.com/fr/): Full French-language site (`/fr/index.html`, `/fr/tours.html`, `/fr/camp.html`, `/fr/trekking.html`, `/fr/activities.html`, `/fr/reviews.html`, `/fr/blog.html`, `/fr/contact.html`).
 - [Contact & FAQ](https://ergchegagadesert.com/contact.html): Direct WhatsApp booking, Gmail inquiries, location details, and traveler FAQs.
 
 ## Direct Contact

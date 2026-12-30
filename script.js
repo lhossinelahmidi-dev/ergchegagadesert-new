@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const isFrPage = window.location.pathname.indexOf('/fr/') !== -1;
+    const resolveAsset = (path) => (isFrPage && typeof path === 'string' && path.startsWith('images/') ? '../' + path : path);
     // 1. Preloader
     const preloader = document.getElementById('preloader');
     function dismissPreloader() {
@@ -950,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!articleModal || !articleModalContent) return;
 
         articleModalContent.innerHTML = `
-            <img src="${article.image}" alt="${article.title}" class="modal-article-hero">
+            <img src="${resolveAsset(article.image)}" alt="${article.title}" class="modal-article-hero">
             <span class="modal-article-tag">${article.category}</span>
             <h2 class="modal-article-title">${article.title}</h2>
             <div class="modal-article-meta">
@@ -959,7 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span><i class="fas fa-clock"></i> ${article.readTime}</span>
             </div>
             <div class="modal-article-body">
-                ${article.content}
+                ${isFrPage ? article.content.replace(/src="images\//g, 'src="../images/') : article.content}
             </div>
             <div class="modal-booking-cta">
                 <h4>Ready to Experience Erg Chegaga?</h4>
@@ -1412,7 +1414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
 
         tourModalContent.innerHTML = `
-            <img src="${tour.image}" alt="${tour.title}" class="tour-modal-hero">
+            <img src="${resolveAsset(tour.image)}" alt="${tour.title}" class="tour-modal-hero">
             <div class="tour-modal-badges">
                 <span class="tour-duration-badge"><i class="fas fa-clock"></i> ${tour.duration}</span>
                 <span class="category-pill"><i class="fas fa-map-marker-alt"></i> Marrakech Departure</span>

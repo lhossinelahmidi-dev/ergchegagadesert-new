@@ -233,6 +233,7 @@ def generate_article(topic):
         "Strict SEO + AEO + GEO Requirements:\n"
         "1. Write an authoritative, human-sounding, fact-rich article of 950-1200 words STRICTLY IN ENGLISH.\n"
         "2. HIGH SEO: Use the primary keyword naturally in the title, quick answer, first paragraph, and 2-3 subheadings. "
+        "Always weave in high-value search keywords such as 'Morocco desert', 'Maroc desert', 'Erg Chegaga', and 'Foum Zguid'. "
         "Include internal links inside the body to <a href=\"tours.html\">Erg Chegaga desert tours</a>, "
         "<a href=\"camp.html\">our luxury desert camp</a>, <a href=\"activities.html\">Sahara activities</a>, or "
         "<a href=\"trekking.html\">9-day desert trekking</a>.\n"

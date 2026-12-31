@@ -1000,13 +1000,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const articlesDataFr = {
+    };
+
     const articleModal = document.getElementById('article-modal');
     const articleModalContent = document.getElementById('article-modal-content');
     const articleModalClose = document.getElementById('article-modal-close');
     const articleModalBackdrop = document.querySelector('.article-modal-backdrop');
 
     function openArticle(articleId) {
-        const article = articlesData[articleId] || articlesData["1"];
+        const article = (isFrPage && articlesDataFr[articleId]) ? articlesDataFr[articleId] : (articlesData[articleId] || articlesData["1"]);
         if (!articleModal || !articleModalContent) return;
 
         articleModalContent.innerHTML = `

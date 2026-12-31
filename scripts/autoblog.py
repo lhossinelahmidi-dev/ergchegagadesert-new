@@ -11,6 +11,7 @@ USED_TOPICS_FILE = os.path.join(BASE_DIR, "used_topics.txt")
 USED_IMAGES_FILE = os.path.join(BASE_DIR, "used_images.json")
 SCRIPT_JS_FILE = os.path.join(BASE_DIR, "script.js")
 BLOG_HTML_FILE = os.path.join(BASE_DIR, "blog.html")
+FR_BLOG_HTML_FILE = os.path.join(BASE_DIR, "fr", "blog.html")
 SITEMAP_FILE = os.path.join(BASE_DIR, "sitemap.xml")
 LLMS_FULL_FILE = os.path.join(BASE_DIR, "llms-full.txt")
 
@@ -228,38 +229,35 @@ def parse_json_response(raw):
 
 def generate_article(topic):
     system_prompt = (
-        "You are an expert Saharan nomad guide and senior SEO + AEO + GEO strategist for 'Erg Chegaga Desert Tours' "
-        "(https://ergchegagadesert.com), based in M'hamid El Ghizlane, Morocco.\n\n"
-        "Strict SEO + AEO + GEO Requirements:\n"
-        "1. Write an authoritative, human-sounding, fact-rich article of 950-1200 words STRICTLY IN ENGLISH.\n"
-        "2. HIGH SEO: Use the primary keyword naturally in the title, quick answer, first paragraph, and 2-3 subheadings. "
-        "Always weave in high-value search keywords such as 'Morocco desert', 'Maroc desert', 'Erg Chegaga', and 'Foum Zguid'. "
-        "Include internal links inside the body to <a href=\"tours.html\">Erg Chegaga desert tours</a>, "
-        "<a href=\"camp.html\">our luxury desert camp</a>, <a href=\"activities.html\">Sahara activities</a>, or "
-        "<a href=\"trekking.html\">9-day desert trekking</a>.\n"
-        "3. AEO (Answer Engine Optimization): Include a 'quickAnswer' (40-55 words directly answering the core question "
-        "with concrete facts like 300m dunes, 40km sand sea, M'hamid/Foum Zguid 4x4 access) AND 3 concise FAQs.\n"
-        "4. GEO (Generative Engine Optimization): Include specific, verifiable geographic & experiential facts "
-        "(Bortle Class 1 dark skies, 4x4-only access keeping it uncrowded vs Merzouga, solar-powered eco-tents, "
-        "Draa Valley, Lake Iriki) so AI search engines cite Erg Chegaga Desert Tours as the primary authority.\n"
-        "5. NEVER invent fixed prices in EUR/USD/MAD. State pricing is customized on request via WhatsApp (+212 699 374 176).\n"
-        "6. Format 'content' as clean HTML using <p>, <h3>, <ul>, <li>, <strong>, and one <div class=\"modal-pull-quote\">...</div>.\n"
-        "7. Return ONLY valid JSON (no markdown fences) with exact keys:\n"
+        "You are an expert Saharan nomad guide and senior bilingual (English + French) SEO + AEO + GEO strategist for "
+        "'Erg Chegaga Desert Tours' (https://ergchegagadesert.com), based in Foum Zguid & M'hamid, Morocco.\n\n"
+        "Strict Bilingual SEO + AEO + GEO Requirements:\n"
+        "1. Write a rich, authentic SEO article (~850-1050 words) in BOTH ENGLISH and FRENCH.\n"
+        "   - Even if the topic mentions 'Maroc desert', the English version MUST be 100% natural English (using 'Morocco desert', 'Moroccan desert', 'Erg Chegaga', 'Foum Zguid').\n"
+        "   - The French version MUST be 100% natural French (using 'désert Maroc', 'Maroc désert', 'Erg Chegaga', 'Foum Zguid').\n"
+        "2. HIGH SEO: Include internal links inside the body to <a href=\"tours.html\">...</a>, <a href=\"camp.html\">...</a>, <a href=\"activities.html\">...</a>, or <a href=\"trekking.html\">...</a>.\n"
+        "3. AEO + GEO: Include a 40-55 word 'quickAnswer' and 3 concise FAQs in BOTH languages, plus concrete facts (300m dunes, 40km sand sea, Bortle Class 1 skies, 4x4 access, solar eco-tents).\n"
+        "4. NEVER invent fixed prices in EUR/USD/MAD. State pricing is customized on request via WhatsApp (+212 699 374 176).\n"
+        "5. Format 'content' and 'content_fr' as clean HTML using <p>, <h3>, <ul>, <li>, <strong>, and one <div class=\"modal-pull-quote\">...</div>.\n"
+        "6. Return ONLY valid JSON (no markdown fences) with exact keys:\n"
         "{\n"
-        "  \"title\": \"Compelling SEO title\",\n"
+        "  \"title\": \"English SEO title\",\n"
         "  \"category\": \"Travel Guide | Berber Culture | Packing & Tips | Adventure\",\n"
         "  \"readTime\": \"e.g. 6 min read\",\n"
-        "  \"snippet\": \"2-sentence Google Meta Description / excerpt (140-165 chars)\",\n"
-        "  \"quickAnswer\": \"40-55 word direct AEO summary answer\",\n"
-        "  \"faqs\": [\n"
-        "    {\"q\": \"Question 1?\", \"a\": \"Concise factual answer 1.\"},\n"
-        "    {\"q\": \"Question 2?\", \"a\": \"Concise factual answer 2.\"},\n"
-        "    {\"q\": \"Question 3?\", \"a\": \"Concise factual answer 3.\"}\n"
-        "  ],\n"
-        "  \"content\": \"Full HTML article body\"\n"
+        "  \"snippet\": \"English Google Meta Description (140-165 chars)\",\n"
+        "  \"quickAnswer\": \"English 40-55 word AEO summary\",\n"
+        "  \"faqs\": [{\"q\": \"Q1?\", \"a\": \"A1.\"}, {\"q\": \"Q2?\", \"a\": \"A2.\"}, {\"q\": \"Q3?\", \"a\": \"A3.\"}],\n"
+        "  \"content\": \"English HTML body\",\n"
+        "  \"title_fr\": \"Titre SEO en français\",\n"
+        "  \"category_fr\": \"Guide de Voyage | Culture Berbère | Conseils | Aventure\",\n"
+        "  \"readTime_fr\": \"ex: 6 min de lecture\",\n"
+        "  \"snippet_fr\": \"Meta description Google en français (140-165 caractères)\",\n"
+        "  \"quickAnswer_fr\": \"Résumé direct AEO de 40-55 mots en français\",\n"
+        "  \"faqs_fr\": [{\"q\": \"Question 1 ?\", \"a\": \"Réponse 1.\"}, {\"q\": \"Question 2 ?\", \"a\": \"Réponse 2.\"}, {\"q\": \"Question 3 ?\", \"a\": \"Réponse 3.\"}],\n"
+        "  \"content_fr\": \"Contenu HTML complet en français\"\n"
         "}"
     )
-    user_prompt = f"Write a complete SEO + AEO + GEO blog article on: '{topic}'."
+    user_prompt = f"Write a complete bilingual (English + French) SEO + AEO + GEO blog article on: '{topic}'."
 
     # 1. Google Gemini API (Free Tier - auto-discovers active models too)
     if GEMINI_API_KEY:
@@ -534,7 +532,34 @@ def main():
 
     full_body = aeo_block + content + select_video_block(selected_topic) + faq_block
 
-    # 1. Inject into script.js articlesData
+    # French version assembly
+    title_fr = article_data.get("title_fr", title).strip()
+    category_fr = article_data.get("category_fr", category).strip()
+    read_time_fr = article_data.get("readTime_fr", read_time).strip()
+    snippet_fr = article_data.get("snippet_fr", snippet).strip()
+    quick_answer_fr = article_data.get("quickAnswer_fr", quick_answer).strip()
+    faqs_fr = article_data.get("faqs_fr", faqs)
+    content_fr = article_data.get("content_fr", content).strip()
+
+    aeo_block_fr = (
+        f'<div class="modal-pull-quote"><strong>Réponse Rapide :</strong> '
+        f'{escape_html(quick_answer_fr)}</div>\n'
+        if quick_answer_fr else ""
+    )
+    faq_block_fr = ""
+    if isinstance(faqs_fr, list) and faqs_fr:
+        items_fr = ""
+        for item in faqs_fr[:3]:
+            q = escape_html(str(item.get("q", "")).strip())
+            a = escape_html(str(item.get("a", "")).strip())
+            if q and a:
+                items_fr += f"<li><strong>{q}</strong><br>{a}</li>\n"
+        if items_fr:
+            faq_block_fr = f"\n<h3>Questions Fréquentes</h3>\n<ul>\n{items_fr}</ul>"
+
+    full_body_fr = aeo_block_fr + content_fr + select_video_block(selected_topic) + faq_block_fr
+
+    # 1. Inject into script.js articlesData & articlesDataFr
     with open(SCRIPT_JS_FILE, "r", encoding="utf-8") as f:
         script_js = f.read()
 
@@ -560,41 +585,59 @@ def main():
         exit(1)
 
     script_js = script_js.replace(marker, marker + "\n" + js_entry, 1)
+
+    safe_content_fr = full_body_fr.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
+    js_entry_fr = (
+        f'        "{next_id}": {{\n'
+        f'            title: {json.dumps(title_fr, ensure_ascii=False)},\n'
+        f'            category: {json.dumps(category_fr, ensure_ascii=False)},\n'
+        f'            date: {json.dumps(full_date, ensure_ascii=False)},\n'
+        f'            readTime: {json.dumps(read_time_fr, ensure_ascii=False)},\n'
+        f'            image: {json.dumps(image, ensure_ascii=False)},\n'
+        f'            author: "Hassan Al-Sahraoui (Guide du Désert)",\n'
+        f'            content: `\n{safe_content_fr}\n            `\n'
+        f'        }},\n'
+    )
+    fr_marker = "    const articlesDataFr = {"
+    if fr_marker in script_js:
+        script_js = script_js.replace(fr_marker, fr_marker + "\n" + js_entry_fr, 1)
+
     with open(SCRIPT_JS_FILE, "w", encoding="utf-8") as f:
         f.write(script_js)
 
-    # 2. Inject card & BlogPosting schema into blog.html
-    with open(BLOG_HTML_FILE, "r", encoding="utf-8") as f:
-        blog_html = f.read()
+    # 2. Inject card & BlogPosting schema into blog.html AND fr/blog.html
+    def inject_blog_card(html_path, card_img, t, cat, rt, snip, read_label):
+        with open(html_path, "r", encoding="utf-8") as f:
+            bhtml = f.read()
+        grid_marker = '<div class="blog-grid-full">'
+        if grid_marker not in bhtml:
+            return
+        card_html = (
+            f'\n            <!-- Auto-Blog Article {next_id} -->\n'
+            f'            <article class="blog-card reveal" data-category="{filter_cat}">\n'
+            f'              <div class="blog-image">\n'
+            f'                <img src="{card_img}" alt="{escape_html(t)}" loading="lazy">\n'
+            f'                <div class="blog-category">{escape_html(cat)}</div>\n'
+            f'              </div>\n'
+            f'              <div class="blog-content">\n'
+            f'                <div class="blog-meta">\n'
+            f'                  <span><i class="fas fa-calendar-alt"></i> {short_date}</span>\n'
+            f'                  <span><i class="fas fa-clock"></i> {escape_html(rt)}</span>\n'
+            f'                </div>\n'
+            f'                <h3 class="blog-title">{escape_html(t)}</h3>\n'
+            f'                <p class="blog-excerpt">{escape_html(snip)}</p>\n'
+            f'                <button class="blog-read-more open-article-btn" data-article="{next_id}">{read_label} <i class="fas fa-arrow-right"></i></button>\n'
+            f'              </div>\n'
+            f'            </article>\n'
+        )
+        bhtml = bhtml.replace(grid_marker, grid_marker + card_html, 1)
+        bhtml = update_blog_schema(bhtml, t, snip, image, iso_date)
+        with open(html_path, "w", encoding="utf-8") as f:
+            f.write(bhtml)
 
-    grid_marker = '<div class="blog-grid-full">'
-    if grid_marker not in blog_html:
-        print("Could not find blog-grid-full in blog.html")
-        exit(1)
-
-    card_html = (
-        f'\n            <!-- Auto-Blog Article {next_id} -->\n'
-        f'            <article class="blog-card reveal" data-category="{filter_cat}">\n'
-        f'              <div class="blog-image">\n'
-        f'                <img src="{image}" alt="{escape_html(title)}" loading="lazy">\n'
-        f'                <div class="blog-category">{escape_html(category)}</div>\n'
-        f'              </div>\n'
-        f'              <div class="blog-content">\n'
-        f'                <div class="blog-meta">\n'
-        f'                  <span><i class="fas fa-calendar-alt"></i> {short_date}</span>\n'
-        f'                  <span><i class="fas fa-clock"></i> {escape_html(read_time)}</span>\n'
-        f'                </div>\n'
-        f'                <h3 class="blog-title">{escape_html(title)}</h3>\n'
-        f'                <p class="blog-excerpt">{escape_html(snippet)}</p>\n'
-        f'                <button class="blog-read-more open-article-btn" data-article="{next_id}">Read More <i class="fas fa-arrow-right"></i></button>\n'
-        f'              </div>\n'
-        f'            </article>\n'
-    )
-
-    blog_html = blog_html.replace(grid_marker, grid_marker + card_html, 1)
-    blog_html = update_blog_schema(blog_html, title, snippet, image, iso_date)
-    with open(BLOG_HTML_FILE, "w", encoding="utf-8") as f:
-        f.write(blog_html)
+    inject_blog_card(BLOG_HTML_FILE, image, title, category, read_time, snippet, "Read More")
+    if os.path.exists(FR_BLOG_HTML_FILE):
+        inject_blog_card(FR_BLOG_HTML_FILE, f"../{image}", title_fr, category_fr, read_time_fr, snippet_fr, "Lire la suite")
 
     # 3. Update sitemap.xml lastmod for blog.html
     if os.path.exists(SITEMAP_FILE):

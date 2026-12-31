@@ -108,7 +108,7 @@ IMAGE_CATEGORIES = {
         "images/hero-home-1.jpeg",
         "images/hero-home-2.jpeg",
         "images/hero-home-3.jpeg",
-    ] + [f"images/erg-chegaga-update-{i:02d}.jpeg" for i in range(1, 30)],
+    ] + [f"images/erg-chegaga-update-{i:02d}.jpeg" for i in range(1, 92)],
 }
 
 

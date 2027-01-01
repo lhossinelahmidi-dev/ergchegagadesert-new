@@ -452,6 +452,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // 12. Blog System & Article Reader Modal
     // =========================================================================
     const articlesData = {
+        "21": {
+            title: "Morocco Desert Tours from Foum Zguid & Agadir: Complete Planning Guide",
+            category: "Travel Guide | Berber Culture | Packing & Tips | Adventure",
+            date: "January 1, 2027",
+            readTime: "7 min read",
+            image: "images/erg-chegaga-update-16.jpeg",
+            author: "Hassan Al-Sahraoui (Lead Desert Guide)",
+            content: `
+<div class="modal-pull-quote"><strong>Quick Answer:</strong> Plan your Morocco desert adventure from Foum Zguid or Agadir by choosing 4x4 access to the 40 km Erg Chegaga sand sea, staying in solar‑powered eco‑tents, and preparing for 300 m dunes under Bortle Class 1 skies. Book customized tours via WhatsApp (+212 699 374 176).</div>
+<p>Exploring the <strong>Moroccan desert</strong> from the gateway towns of <strong>Foum Zguid</strong> or <strong>Agadir</strong> offers a unique blend of raw nature, Berber heritage, and modern eco‑tourism. This guide walks you through every step—route selection, packing, cultural etiquette, and sustainable camping—so you can embark on a seamless adventure.</p><h3>1. Choosing Your Starting Point</h3><p><strong>Foum Zguid</strong> sits at the edge of the Sahara and provides the quickest 4x4 access to the <a href="trekking.html">Erg Chegaga dunes</a>. From here, you can reach the 300 m high dunes in under an hour. <strong>Agadir</strong>, a coastal city, is ideal for travelers who prefer a beach‑to‑desert transition, offering a scenic 5‑hour drive through the Anti‑Atlas.</p><h3>2. Route Options and Travel Time</h3><ul><li><strong>Foum Zguid – Erg Chegaga – M'hamid</strong>: 150 km round‑trip, perfect for a 2‑day itinerary.</li><li><strong>Agadir – Tafraout – Erg Chegaga</strong>: 300 km, best suited for a 4‑day adventure with cultural stops.</li><li><strong>Combined coastal & desert trek</strong>: Start in Agadir, head inland via the <a href="activities.html">Anti‑Atlas trails</a>, and finish at the dunes.</li></ul><h3>3. What to Pack</h3><p>Desert conditions demand thoughtful preparation. Pack lightweight, breathable clothing for daytime, insulated layers for night‑time <strong>Bortle Class 1</strong> stargazing, a wide‑brim hat, sunscreen, and plenty of water (minimum 4 L per person per day). A reliable GPS, satellite phone, and a headlamp with spare batteries are essential.</p><div class="modal-pull-quote"><p>“The silence of Erg Chegaga under a Milky Way sky is a once‑in‑a‑lifetime experience—prepare well, respect the land, and the desert will reward you.”</p></div><h3>4. Sustainable Camping: Solar Eco‑Tents</h3><p>Our partners provide <strong>solar‑powered eco‑tents</strong> that blend comfort with low environmental impact. Each tent includes a solar panel, LED lighting, and a compact water‑filtration system. Camps are set up on designated zones to protect the fragile dune ecosystem.</p><h3>5. Activities Beyond the Dunes</h3><p>While the dunes dominate the landscape, the surrounding region offers rich experiences:</p><ul><li>Guided <a href="trekking.html">trekking</a> across 40 km of sand sea.</li><li>Berber cultural evenings in <strong>Foum Zguid</strong> villages.</li><li>4x4 desert safaris with local guides.</li><li>Nighttime astronomy sessions under Bortle Class 1 skies.</li></ul><h3>6. Booking Your Tour</h3><p>All tours are customized to your group size, fitness level, and interests. Contact us via WhatsApp at <strong>+212 699 374 176</strong> for a personalized quote. Explore our full <a href="tours.html">tour catalogue</a> and discover the perfect adventure.</p>
+<h3>Frequently Asked Questions</h3>
+<ul>
+<li><strong>What is the best time of year for a desert tour?</strong><br>Late October to early April offers mild temperatures and clear night skies ideal for stargazing.</li>
+<li><strong>Do I need a special permit to enter Erg Chegaga?</strong><br>No special permit is required; our guides handle all local permissions.</li>
+<li><strong>Can I combine a desert tour with a cultural visit?</strong><br>Yes, many itineraries include stops in Berber villages and historic ksars near Foum Zguid.</li>
+</ul>
+            `
+        },
+
         "20": {
             title: "Maroc Desert Guide: Why Erg Chegaga Is Morocco's Best Sahara Experience",
             category: "Travel Guide",
@@ -1001,6 +1020,25 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const articlesDataFr = {
+        "21": {
+            title: "Tours du désert du Maroc depuis Foum Zguid & Agadir : Guide complet de planification",
+            category: "Guide de Voyage | Culture Berbère | Conseils | Aventure",
+            date: "January 1, 2027",
+            readTime: "7 min de lecture",
+            image: "images/erg-chegaga-update-16.jpeg",
+            author: "Hassan Al-Sahraoui (Guide du Désert)",
+            content: `
+<div class="modal-pull-quote"><strong>Réponse Rapide :</strong> Organisez votre aventure dans le désert du Maroc depuis Foum Zguid ou Agadir en choisissant un accès 4x4 au désert de 40 km d'Erg Chegaga, en séjournant dans des tentes éco‑solaires et en vous préparant aux dunes de 300 m sous un ciel Bortle Classe 1. Réservez sur mesure via WhatsApp (+212 699 374 176).</div>
+<p>Explorer le <strong>désert Maroc</strong> depuis les villes-passerelles de <strong>Foum Zguid</strong> ou <strong>Agadir</strong> offre un mélange unique de nature brute, d’héritage berbère et de tourisme éco‑responsable. Ce guide vous accompagne à chaque étape : choix de l’itinéraire, équipement, étiquette culturelle et campement durable, pour une aventure sans accroc.</p><h3>1. Choisir votre point de départ</h3><p><strong>Foum Zguid</strong> se situe à la lisière du Sahara et permet un accès 4x4 ultra‑rapide aux dunes d'<a href="trekking.html">Erg Chegaga</a>. Les dunes de 300 m d’altitude sont à moins d’une heure de route. <strong>Agadir</strong>, ville côtière, convient aux voyageurs souhaitant passer de la plage au désert, avec un trajet pittoresque de 5 heures à travers l’Anti‑Atlas.</p><h3>2. Options d’itinéraires et durée</h3><ul><li><strong>Foum Zguid – Erg Chegaga – M'hamid</strong> : 150 km aller‑retour, idéal pour un programme de 2 jours.</li><li><strong>Agadir – Tafraout – Erg Chegaga</strong> : 300 km, recommandé pour 4 jours avec arrêts culturels.</li><li><strong>Combinaison côte‑et‑désert</strong> : Départ d’Agadir, traversée des sentiers de l’Anti‑Atlas, puis arrivée aux dunes.</li></ul><h3>3. Que mettre dans votre sac</h3><p>Les conditions désertiques exigent une préparation minutieuse. Privilégiez des vêtements légers et respirants le jour, des couches isolantes pour les nuits sous un ciel <strong>Bortle Classe 1</strong>, un chapeau à large bord, de la crème solaire et au moins 4 L d’eau par personne et par jour. Un GPS fiable, un téléphone satellite et une lampe frontale avec piles de rechange sont indispensables.</p><div class="modal-pull-quote"><p>« Le silence d’Erg Chegaga sous la Voie lactée est une expérience unique ; préparez‑vous, respectez le désert, et il vous récompensera. »</p></div><h3>4. Campement durable : tentes éco‑solaires</h3><p>Nos partenaires proposent des <strong>tentes éco‑solaires</strong> alliant confort et faible impact environnemental. Chaque tente comprend un panneau solaire, un éclairage LED et un système de filtration d’eau compact. Les campements sont installés sur des zones désignées pour préserver l’écosystème fragile des dunes.</p><h3>5. Activités au‑delà des dunes</h3><p>Si les dunes dominent le paysage, la région offre de nombreuses expériences :</p><ul><li>Randonnées guidées sur <a href="trekking.html">40 km de mer de sable</a>.</li><li>Soirées culturelles berbères dans les villages de <strong>Foum Zguid</strong>.</li><li>Safaris 4x4 avec guides locaux.</li><li>Sessions d’astronomie nocturne sous un ciel Bortle Classe 1.</li></ul><h3>6. Réserver votre excursion</h3><p>Tous nos circuits sont personnalisés selon la taille du groupe, le niveau de forme physique et les intérêts. Contactez‑nous via WhatsApp au <strong>+212 699 374 176</strong> pour obtenir un devis sur mesure. Consultez notre <a href="tours.html">catalogue complet de tours</a> et choisissez l’aventure qui vous correspond.</p>
+<h3>Questions Fréquentes</h3>
+<ul>
+<li><strong>Quelle est la meilleure période pour un tour du désert ?</strong><br>De fin octobre à début avril, les températures sont douces et le ciel est dégagé pour l’observation des étoiles.</li>
+<li><strong>Ai‑je besoin d’un permis spécial pour accéder à Erg Chegaga ?</strong><br>Aucun permis n’est requis ; nos guides s’occupent de toutes les autorisations locales.</li>
+<li><strong>Puis‑je combiner un tour du désert avec une visite culturelle ?</strong><br>Oui, de nombreux itinéraires incluent des arrêts dans les villages berbères et les ksars près de Foum Zguid.</li>
+</ul>
+            `
+        },
+
         "20": {
             title: "Guide du désert marocain : Pourquoi l'Erg Chegaga est la meilleure expérience du Sahara au Maroc",
             category: "Guide de voyage",
